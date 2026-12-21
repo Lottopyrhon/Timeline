@@ -3,56 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galleria immagini della timeline</title>
+<title>Immagini della timeline</title>
 <style>
-:root{color-scheme:light dark;--bg:#eef2f6;--carta:#fff;--testo:#17212e;--linea:#c5d0dc;--link:#1c5fa8}
-@media(prefers-color-scheme:dark){:root{--bg:#131a23;--carta:#1d2733;--testo:#e6ebf1;--linea:#354355;--link:#8cc2ff}}
-body{margin:0;padding:20px;background:var(--bg);color:var(--testo);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
-main{max-width:900px;margin:auto}
-a{color:var(--link)}
-figure{margin:0 0 24px;padding:12px;background:var(--carta);border:1px solid var(--linea);border-radius:6px}
-img{display:block;max-width:100%;height:auto;margin:auto;background:#fff}
-figcaption{margin-top:8px;font-size:14px;text-align:center;overflow-wrap:anywhere}
+:root{color-scheme:light dark}
+body{max-width:700px;margin:auto;padding:20px;font:16px/2 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<main>
 <h1>Immagini della timeline</h1>
-<p id="stato" role="status">Carico l’elenco delle immagini…</p>
-<div id="galleria"></div>
-</main>
+<p id="stato" role="status">Carico l’elenco…</p>
+<ol id="elenco"></ol>
 <script>
-const API = "https://api.github.com/repos/Lottopyrhon/timeline/git/trees/main?recursive=1";
 const stato = document.getElementById("stato");
-const galleria = document.getElementById("galleria");
-
 async function carica() {
   try {
-    const risposta = await fetch(API);
-    if (!risposta.ok) throw new Error(risposta.status);
-    const dati = await risposta.json();
-    const immagini = dati.tree
+    const r = await fetch("https://api.github.com/repos/Lottopyrhon/Timeline/git/trees/main?recursive=1");
+    if (!r.ok) throw new Error(r.status);
+    const immagini = (await r.json()).tree
       .map(f => f.path)
       .filter(p => /\.(png|jpe?g|gif|webp)$/i.test(p))
       .sort((a, b) => a.localeCompare(b, "it", { numeric: true }));
-
-    for (const percorso of immagini) {
-      const url = percorso.split("/").map(encodeURIComponent).join("/");
-      const figura = document.createElement("figure");
+    for (const p of immagini) {
+      const voce = document.createElement("li");
       const link = document.createElement("a");
-      const img = document.createElement("img");
-      const nome = document.createElement("figcaption");
-      img.loading = "lazy";
-      img.src = link.href = url;
-      img.alt = nome.textContent = percorso;
-      link.append(img);
-      figura.append(link, nome);
-      galleria.append(figura);
+      link.href = p.split("/").map(encodeURIComponent).join("/");
+      link.textContent = p;
+      voce.append(link);
+      document.getElementById("elenco").append(voce);
     }
-    stato.textContent = immagini.length
-      ? "Immagini trovate: " + immagini.length + ". Tocca un’immagine per ingrandirla."
-      : "Nel repository non ci sono immagini.";
-  } catch (errore) {
+    stato.textContent = "Immagini trovate: " + immagini.length;
+  } catch (e) {
     stato.textContent = "Non riesco a leggere l’elenco da GitHub. Riprova più tardi.";
   }
 }
