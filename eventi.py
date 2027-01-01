@@ -30,7 +30,7 @@ def _successi(posizioni, finestra, soglie=SOGLIE):
     storiche = [p for p in posizioni if p > 0]
     esiti = []
     for p in storiche:
-        esiti.append(any((p - finestra) <= q < p for q in posizioni))
+        esiti.append(any((p - finestra) <= q < p and q > 0 for q in posizioni))
     return [sum(esiti[:k]) for k in soglie]
 
 
