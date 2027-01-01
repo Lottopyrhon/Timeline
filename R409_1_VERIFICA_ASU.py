@@ -3,7 +3,7 @@
 """R409.1 - verifica riproducibile degli intermedi ASU pubblicati.
 Non modifica R408 e NON calcola il V.S. originale.
 Uso:
-  py R409_VERIFICA_ASU.py "Estrazionales lotto.txt"
+  py R409_1_VERIFICA_ASU.py "Estrazionales lotto.txt"
   py R409_VERIFICA_ASU.py "Estrazionales lotto.txt" --ruota RO --data 18/06/2026 --terna 11-63-64
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ from datetime import date
 import json
 from pathlib import Path
 import timeline_r
-from eventi import misura_eventi_ruota
+from eventi import misura_eventi_ruota, SOGLIE
 from eventi_fast_r34 import prepara_eventi, misura_eventi_veloci
 
 # Riferimenti confermati nel thread: ASU #2.244 / #2.246.
@@ -79,7 +79,7 @@ def parse_args():
     p.add_argument("--data", default=ROMA["data"])
     p.add_argument("--terna", default="11-63-64")
     p.add_argument("--dim", type=int, default=7, choices=(6, 7))
-    p.add_argument("--output", default="R409_VERIFICA_ASU.json")
+    p.add_argument("--output", default="R409_1_VERIFICA_ASU.json")
     return p.parse_args()
 
 def main():
@@ -158,7 +158,7 @@ def main():
         report["intermedi_ruota_conformi"] = all(checks.values())
         report["limiti"] = [
             "Peso tutte non implementato: non sostituire con una stima.",
-            "I riferimenti pubblicati per gli eventi sono confrontati con la finestra 18; DIM07 resta una misura separata.",
+            "Gli eventi sono diagnostici e non ancora conformi in tutte le famiglie; DIM07 è verificato separatamente.",
             "La formula che trasforma gli intermedi nel V.S. 2136 non è nota.",
             "Un singolo caso non dimostra accuratezza generale né il 98%.",
         ]
