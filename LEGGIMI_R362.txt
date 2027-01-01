@@ -1,0 +1,1 @@
+TIMELINE R3.6.2\nAvvio: AVVIA_TIMELINE_R.bat\nAUDIT VS usa data, ruote, dimensioni e inclusione dalla GUI. Risultati in risultati_r362/AUDIT_VS. I riferimenti storici sono opzionali e usati solo se coincidono con data, ruota e DIM. V.S. sperimentale, non originale ASU. Arresto tra elaborazioni.\n

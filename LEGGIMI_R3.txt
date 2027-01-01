@@ -1,0 +1,10 @@
+TIMELINE LAB R3 MULTIRUOTA 1.0
+Copia i due .py e il .bat nella cartella R408, senza sovrascrivere R408/R2.
+Richiede timeline_r.py, vs_emulatore_v12.py, eventi.py, eventi_fast_r34.py e archivio.
+Primo test: AVVIA_LAB_R3.bat oppure:
+py timeline_lab_r3_multiruota.py --archivio "Estrazionales lotto.txt" --data 24/12/2026 --ultime 1 --colpi 3
+Backtest 30 date comuni:
+py timeline_lab_r3_multiruota.py --archivio "Estrazionales lotto.txt" --data 24/12/2026 --ultime 30 --colpi 3 --output RISULTATI_LAB_R3_30
+Date esplicite: --date 24/12/2026 28/12/2026 29/12/2026 (persistenza solo sulle date selezionate).
+I CSV usano punto e virgola, UTF-8 BOM. Output separato per run se si cambia --output.
+Gli ambi duplicati nella stessa origine/classifica/data sono contati una volta, con tutte le terne sorgenti. Classifiche diverse restano separate. Le ruote di destinazione sono le ruote selezionate con --ruote (default 11). Esiti non disponibili esclusi dalle statistiche. La baseline teorica per singolo colpo non corregge dipendenze o confronti multipli. Nessun dato futuro entra nel calcolo delle classifiche. Nessun risultato reale o validazione sui motori del progetto e' incluso nel pacchetto.

@@ -1,0 +1,10 @@
+TIMELINE R3.6.1 - AGGIORNAMENTO SPERIMENTALE
+
+Avvio Windows: doppio clic su AVVIA_TIMELINE_R.bat oppure py -3.12 Timeline_R35.py.
+Audit diretto: AVVIA_AUDIT_R36.bat.
+Per avvio manuale: py -3.12 audit_mattia_acquafresca.py
+Per escludere la data: py -3.12 audit_mattia_acquafresca.py --escludi-data
+
+Novità: certificazione CSV tramite SHA256 archivio, motori e CSV; parametri data, ruota, DIM, inclusione. Rigenerazione automatica dei CSV non certificati. Confronto separato crescente/decrescente e intermedi disponibili. Il V.S. rimane emulato, non originale ASU.
+
+Verifiche eseguite: compilazione dei tre moduli aggiornati; 7 test unitari audit superati; lettura classifiche storiche in modalità non certificata. Non eseguito collaudo GUI Windows né audit integrale aggiornato su tutti i casi. I risultati storici inclusi non sono certificati R3.6.1. I manifest precedenti si riferiscono alle rispettive versioni originali.

@@ -1,0 +1,13 @@
+TIMELINE R 3.7
+
+Avvio: AVVIA_TIMELINE_R.bat
+
+ESITO FINALE: per ogni ruota scelta calcola DIM06 e DIM07 e propone terna, ambo ed estratto;
+  indica poi una sola "scelta di gioco", quella con la maggiore concordanza fra i calcoli.
+  Le scelte vengono salvate in registro_esiti.csv e controllate quando l'archivio ha l'estrazione successiva.
+VERIFICA STORICA: rifa l'esito sul passato (usando solo le estrazioni di allora) e lo confronta col caso.
+  I primi 2/3 delle date scelgono la regola, l'ultimo terzo la controlla. La regola cambia solo se z >= 2.
++ V.S. ORIGINALE: registra un valore certo (con fonte). Servono almeno 3 date diverse per DIM.
+cache_esiti: calcoli gia fatti; si puo cancellare.
+
+Il Lotto e' casuale: nessuna regola garantisce vincite. Ambo su ruota: 1 su 400,5.

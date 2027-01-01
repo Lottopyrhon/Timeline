@@ -1,0 +1,14 @@
+R401 - PATCH PER TIMELINE_R400_COMPLETA
+
+Copiare i 4 file Python nella cartella TIMELINE_R400_COMPLETA,
+sovrascrivendo vista_vs_lab_r400.py. Non sostituire altri file.
+Avviare con AVVIA_TIMELINE_R.bat.
+Aprire LAB V.S. DIM06/07 e premere DIAGNOSTICA R401 ROMA.
+Il CSV e' facoltativo e contiene i delta rispetto ai riferimenti trascritti.
+Test: python -m unittest test_diagnostica_vs_r401 -v
+
+Verificato: due test passati; eseguita diagnostica Roma sull'archivio dello ZIP
+con SHA256 311f37765af20d8a1a8d19d2670da735ad477f05343f6c6f3ef48c1446eb5626.
+La finestra Tk non e' stata collaudata su Windows.
+Nessuna modifica alla formula, alla classifica o agli archivi.
+Il confronto diretto usa la stessa ipotesi matematica DIM07 della produzione.

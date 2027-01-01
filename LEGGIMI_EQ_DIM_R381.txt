@@ -1,0 +1,7 @@
+TIMELINE R3.8.1 — E.Q DIM integrata nel progetto R3.7
+Avvio Windows: AVVIA_TIMELINE_R.bat
+Selezionare data, ruote, dimensione Entrambe; premere E.Q DIM — VERIFICA COMPLETA.
+Risultati: risultati_EQ_DIM/AAAAMMGG/INCLUSA oppure ESCLUSA/RUOTA.
+Il pulsante BACKTEST E.Q usa il numero di estrazioni indicato nel campo esistente (1–300).
+CLI: py -3 eq_dim_backtest.py --archivio "Estrazionales lotto.txt" --ruote CA --inizio 01/12/2026 --fine 22/12/2026
+E.Q usa VS_EMULATO e percentili, non VS originale. I pesi .40/.30/.30 sono sperimentali non calibrati. Il test di permutazione è condizionato all'universo; non prova previsione. Intermedi sono analizzati come disponibilità e divergenza percentile; non entrano nel punteggio. Il backtest è descrittivo, orizzonte successivo, non validazione indipendente del modello. Non implementati: calibrazione walk-forward, ablation, Monte Carlo ambi, BH, inter-ruota, confronto baseline E.Q, spiegazione GUI interattiva. Il pulsante di stop del backtest non interrompe la singola elaborazione in corso. SciPy opzionale per KS. Le funzioni R3.7 sono conservate.

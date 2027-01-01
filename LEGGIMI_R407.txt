@@ -1,0 +1,28 @@
+TIMELINE R407 — INTEGRAZIONE SPERIMENTALE V.S. EMULATO
+
+BASE DI PARTENZA: TIMELINE_R406_COMPLETA.rar ricevuto dall'utente.
+La R406 originale è conservata nel pacchetto di lavoro; R407 aggiunge il modulo r407_engine.py e modifica soltanto l'instradamento GUI e l'etichetta della regola.
+
+NOVITÀ
+- Nuova regola selezionabile: “R407 — predominante + V.S. emulato”.
+- Usa la selezione strutturale R406 (consenso DIM06/DIM07, accordo, AC, convergenza e ritardi).
+- Aggiunge un terzo motore indipendente: V.S. EMULATO V1.2 per DIM06 e DIM07.
+- Rango VS combinato = media dei percentili DIM06 e DIM07.
+- Punteggio R407 = 80% punteggio strutturale R406 + 20% rango VS emulato.
+- Sceglie una sola ruota predominante e mostra terna, ambo, ambata.
+- Esporta R407_ESITO_PREDOMINANTE.csv, R407_CONFRONTO_RUOTE.csv e R407_CLASSIFICA_<RUOTA>.csv.
+- Cache dedicata in cache_r407_vs; non sovrascrive cache R406.
+
+AVVERTENZE IMPORTANTI
+- Il V.S. aggiunto è EMULATO, non il V.S. originale ASU.
+- La combinazione 80/20 è una regola sperimentale, non una formula dell'autore e non è validata come predittiva.
+- La R406 di partenza non viene presentata come V.S. originale. Il risultato non è una probabilità di vincita.
+- Per R407 selezionare “Entrambe” (DIM06 + DIM07). Il nuovo metodo richiede le due dimensioni.
+
+AVVIO
+Doppio clic su AVVIA_R406.bat oppure: py -3 Timeline_R35.py
+Dipendenze: pip install -r requirements.txt
+
+COLLAUDO
+Eseguire: py -m pytest -q
+La GUI Tkinter e i calcoli completi multiruota vanno collaudati su Windows con l'archivio locale.

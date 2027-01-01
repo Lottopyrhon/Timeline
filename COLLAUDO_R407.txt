@@ -1,0 +1,6 @@
+COLLAUDO R407
+- Sintassi Python: verificata con py_compile.
+- R406: i motori di base non sono stati modificati.
+- Backtest storico R407: non attivato perché non ancora implementato; evitare di confonderlo con il backtest R406.
+- GUI Windows e calcolo VS multiruota completo: da eseguire sul PC dell'utente.
+- Test automatici: l'intera raccolta pytest del pacchetto contiene file di test duplicati con lo stesso nome in sottocartelle, quindi pytest globale interrompe la raccolta per import mismatch. Eseguire i test principali singolarmente: py -m pytest -q test_r406.py test_esito.py test_ac_r391.py test_convergenza_r39.py.

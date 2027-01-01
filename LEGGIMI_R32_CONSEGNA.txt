@@ -1,0 +1,3 @@
+TIMELINE R 3.2 — PACCHETTO COMPLETO
+Contiene tutti i file del RAR fornito, senza modifiche, incluse versioni precedenti, archivio, sorgenti e risultati.
+Verifiche al confezionamento: sintassi Python moduli principali, 20 classifiche da 860 righe, 30 eventi non vuoti per riga, terne non duplicate. Formula V.S. originale ASU non certificata.

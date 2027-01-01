@@ -1,0 +1,8 @@
+TIMELINE R3.9.2 — aggiornamento da R3.9.1
+Avvio Windows: AVVIA_TIMELINE_R.bat (Python 3).
+Correzione confermata: la GUI passava un oggetto date al parser che accetta stringhe; ora converte in ISO prima del backtest convergenza.
+EQ DIM: il motore già restituiva il testo al box; mantenuto il collegamento e aggiunta diagnostica completa delle eccezioni. Non verificato in finestra Tk Windows.
+Convergenza: avanzamento all'inizio di ogni ruota/data e ogni 8192 formule AC; interruzione salva risultati parziali; traceback nel box e CSV errori. Cartella separata per data e modalità.
+Nessuna accelerazione garantita: la prima generazione classifiche e le 405900 formule distinte restano onerose. Cache classifiche certificata già esistente riutilizzabile solo con firme corrispondenti. Prova prima con 1 data e 1 ruota, poi estendi.
+Score sperimentali, non probabilità, non formula originale ASU. Archivio invariato.
+Test: python -m unittest test_ac_r391 test_convergenza_r39 test_r392_regressioni -v

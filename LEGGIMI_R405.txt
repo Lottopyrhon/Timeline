@@ -1,0 +1,8 @@
+R405 - AUDIT INDIPENDENTE ROMA DIM07
+Modulo aggiuntivo, non sostituisce il progetto e non modifica il motore.
+Uso Windows (nella cartella contenente il file):
+py audit_roma_r405.py "C:\percorso\Estrazionales lotto.txt"
+py audit_roma_r405.py "C:\percorso\Estrazionales lotto.txt" --taglio esclusa
+Output: risultati_R405/roma_r405.csv e roma_r405.txt.
+Metodo scelto: blocchi consecutivi non sovrapposti di dimensione d, con inclusione opzionale del concorso. È una baseline indipendente da confrontare con il motore installato, non una formula originale dimostrata.
+Riferimenti Roma DIM07 riportati: S 4 11 18 26 33 141; T 8 19 29 40 50 235; P 720. Peso tutte 82 non calcolato; V.S. 2136 e 199 discordanti, non utilizzati.

@@ -1,0 +1,1 @@
+R403: aprire LAB V.S. DIM06/07 e premere CONFRONTO MATTIA 40. Risultati in risultati_R403. DIM06 inclusa ipotizzata. Peso tutte non implementato; formule non calcolate senza quel dato. Formula originale non certificata.

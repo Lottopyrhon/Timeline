@@ -1,0 +1,9 @@
+TIMELINE R3.8.2 — BACKTEST E.Q DIM
+Avvio: AVVIA_TIMELINE_R.bat
+Selezionare ruote, data e numero estrazioni, quindi BACKTEST E.Q.
+Il box mostra avanzamento, ETA indicativa, risultati per ruota e totale.
+SALVA TUTTO copia anche CSV, JSON ed errori del backtest più recente.
+Il backtest verifica il concorso attivo successivo; se assente viene segnalato.
+Medie = numeri indovinati per previsione, non probabilità né tassi di vincita.
+Ottimizzazione: SHA archivio calcolato una volta per sessione; Timeline e VS emulato in-process nell'emulatore figlio; cache certificata mantenuta.
+Test: 12 unit test superati. Non eseguito backtest reale completo né GUI Windows in questo ambiente. Prima esecuzione può essere lunga.

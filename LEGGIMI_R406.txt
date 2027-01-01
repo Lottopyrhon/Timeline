@@ -1,0 +1,9 @@
+TIMELINE R406 — BASE COMPLETA INTEGRATA
+Avvio Windows: doppio clic su AVVIA_R406.bat oppure py -3 Timeline_R35.py
+Dipendenze: pip install -r requirements.txt
+
+Base: RAR integrato fornito dall'utente, R404/R405 già presenti. I motori timeline_r.py, dim06_verificata.py e audit_roma_r405.py non sono stati modificati.
+Esito singolo: selezionare DIM06 o DIM07 e regola corrispondente. Esito strutturale e verifica multiregola richiedono entrambe. Il laboratorio manuale usa una dimensione per volta; la diagnostica generale può usare entrambe.
+Output: risultati_R406/data/INCLUSA o ESCLUSA. Sono conservate anche le esportazioni storiche R396/R399.
+V.S. emulato non è V.S. originale. Peso tutte e F03/F04 non completati. Nessuna garanzia predittiva.
+Test eseguiti: 16 test unitari/regressione; audit Roma DIM07 6/6 spaziali, 6/6 temporali, peso 720. GUI Windows e calcolo completo multiruota non collaudati in questo ambiente.

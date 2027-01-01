@@ -1,0 +1,13 @@
+TIMELINE R3.4 - collaudo effettivo
+Archivio: e437ff0f288dea1c4d745b7df7e2dc6ff609f4ea61efca25e44ab1b35ee91cb2
+BA 01/12/2026, entrambe, 860
+Tempo motore: 32.25 secondi (ambiente di prova, non Windows)
+100 casi sintetici eventi: equivalenti
+BA_20261201_DIM06_base.csv: 860 righe, 63 colonne, 0 differenze
+BA_20261201_DIM06_classifica.csv: 860 righe, 75 colonne, 0 differenze
+BA_20261201_DIM07_base.csv: 860 righe, 63 colonne, 0 differenze
+BA_20261201_DIM07_classifica.csv: 860 righe, 75 colonne, 0 differenze
+GUI Windows non eseguita
+Non testate tutte le ruote, date alternative, popolazione completa o data esclusa
+V.S. emulato, non originale ASU
+R3.3 conservata nei file inclusi; non modificata alla fonte

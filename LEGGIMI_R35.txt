@@ -1,0 +1,51 @@
+TIMELINE R 3.5 - PACCHETTO FINALE OPERATIVO
+==========================================
+
+AVVIO WINDOWS
+1. Estrarre tutto lo ZIP in una cartella.
+2. Verificare che Estrazionales lotto.txt sia presente nella stessa cartella.
+3. Fare doppio clic su AVVIA_TIMELINE_R.bat.
+4. Selezionare data, ruote (TUTTE oppure una o piu' sigle), DIM06/DIM07/entrambe,
+   archivio e cartella risultati.
+5. Premere CALCOLA CLASSIFICHE.
+6. Premere STUDIO DIM06 / DIM07 per produrre i riepiloghi descrittivi.
+
+REQUISITI
+- Windows 10/11.
+- Python 3.10 o successivo, con launcher py consigliato.
+- Il motore usa la libreria standard Python; non richiede pacchetti esterni.
+
+OUTPUT PRINCIPALI
+Per ogni ruota e dimensione: classifiche CSV, dati base, eventi e metadati JSON.
+Lo studio produce: riepilogo_ruote.csv, top_ruote.csv, massimi_globali.csv,
+confronto_dim.csv, terne_concordanti.csv e LEGGIMI_STUDIO.txt.
+I CSV sono separati da punto e virgola e codificati UTF-8 con BOM.
+
+STATO DELLE VERIFICHE
+- Archivio incluso: SHA256 e437ff0f288dea1c4d745b7df7e2dc6ff609f4ea61efca25e44ab1b35ee91cb2.
+- Motore FAST R3.4/R3.5: test automatici inclusi, 16/16 superati nel collaudo eseguito.
+- Collaudo comparativo R3.4: BA 01/12/2026, entrambe le dimensioni, 860 terne;
+  i CSV confrontati con la versione precedente risultavano identici.
+- Sono inoltre documentate esecuzioni su tutte le 10 ruote e su entrambe le dimensioni
+  nella cronologia di lavoro. I tempi dipendono dal computer.
+- La GUI e' stata predisposta per Windows ma non e' stata collaudata direttamente
+  su un PC Windows in questa sessione.
+
+LIMITI IMPORTANTI
+- V.S. EMULATO e' un punteggio sperimentale generato dal modello del progetto.
+- Non e' stato dimostrato che coincida con il V.S. originale dell'autore ASU.
+- Non attribuire al programma la formula originale ASU o capacita' predittive.
+- Lo studio DIM06/DIM07 e' descrittivo: confronta classifiche gia' prodotte.
+- Non mescolare nella stessa cartella output classifiche di date, archivi,
+  popolazioni o modalita' (data inclusa/esclusa) differenti. Lo studio raggruppa
+  per data e dimensione, ma non puo' certificare da solo la coerenza dei metadati.
+
+NOTA SULLE IPOTESI SECONDARIE
+La pista sperimentale delle finestre Mattia 6,13,73 e' stata accantonata e non
+fa parte del flusso operativo principale. I relativi script storici sono conservati
+solo come materiale di ricerca e non vengono richiamati dalla GUI.
+
+VERSIONI PRECEDENTI
+I launcher AVVIA_R33.bat e AVVIA_R34.bat restano per compatibilita', ma avviano
+anch'essi la GUI R3.5. Il vecchio modulo timeline_r_gui.py e' conservato come
+materiale storico e non e' il launcher predefinito.

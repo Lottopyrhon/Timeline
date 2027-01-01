@@ -1,0 +1,7 @@
+TIMELINE R408 — integrazione sperimentale V.S.
+Avvio Windows: AVVIA_R408.bat (Python 3; dipendenze in requirements.txt).
+Selezionare la regola R408 per il motore predominante con V.S.
+Classifica numerica completa: risultati_R406/<data>/<modalita>/R408_CLASSIFICA_<ruota>.csv (per ogni ruota; GUI mostra prime 10 della vincente).
+Confronto ASU: pulsante CONFRONTO V.S. ASU R408. I riferimenti sono quelli inseriti tramite + V.S. ORIGINALE, con stato CONFERMATO, dimensione e modalità coerenti. I riferimenti non confermati o contraddittori sono esclusi dalle metriche. I casi non calcolabili sono segnalati, non sostituiti con zero. Se nessun caso è valido le metriche restano vuote. Il V.S. originale non è ricostruito né dimostrato. DIM18 può essere tentata se il motore timeline supporta la dimensione; eventuale errore è riportato per singolo caso. Il confronto non modifica i pesi 80/20.
+SALVA TUTTO copia l'ultimo risultato R408 o l'ultima validazione in una cartella accanto al TXT. I risultati automatici restano nelle cartelle del progetto.
+Test eseguiti: pytest -q test_r408.py test_r407.py (4 passati); compilazione Python dei moduli modificati; calcolo reale BA 22/12/2026 DIM06 e DIM07, 860 ciascuna, terna 21-44-61 rispettivamente 1826 e 1823. Nessun test grafico Windows o test completo multiruota eseguito in questo ambiente. I CSV ereditati R396/R406 e la scheda strutturale conservano il loro significato originale; per il ranking finale usare i file R408. I nomi interni r407_engine sono mantenuti per compatibilità.

@@ -1,0 +1,7 @@
+TIMELINE R3.6.4 — AUDIT VS GLOBALE SPERIMENTALE
+Avvio: AVVIA_TIMELINE_R.bat (interfaccia Timeline_R35.py).
+AUDIT VS: diagnostica sulle ruote selezionate; apprendimento storico globale su DIM06 e DIM07.
+Inserire riferimenti in conoscenza_vs/riferimenti_originali.csv (separatore ;).
+Campi: ID;RUOTA;DATA;DIM;TERNA;VS_ORIGINALE;STATO;FONTE;ESTRAZIONE;NOTE
+Esempio schema, NON dato reale: X;PA;01/01/2026;6;01-02-03;2500;CONFERMATO;URL o pagina;INCLUSA;note
+Solo CONFERMATO, fonte non vuota, estrazione INCLUSA, data non successiva a quella selezionata. I riferimenti legacy sono esclusi per mancanza di provenienza certificata. Non promuovere automaticamente i candidati. Risultati in risultati_r362/AUDIT_VS; storico in conoscenza_vs/storico_calibrazioni. I file precedenti di risultato sono mantenuti nel pacchetto di partenza e non sono collaudi R3.6.4. Test unitari locali: 11 superati (test_r364_nuovo, test_timeline_r, test_integrazione). Nessun collaudo grafico Windows o elaborazione storica completa. Formula originale ASU non dimostrata; nessuna garanzia predittiva.

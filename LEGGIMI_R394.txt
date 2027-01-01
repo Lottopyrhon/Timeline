@@ -1,0 +1,8 @@
+TIMELINE R3.9.4 — CONFRONTO A PARI BUDGET
+Avvio Windows: estrarre tutto, aprire la cartella, doppio clic AVVIA_TIMELINE_R.bat.
+Pulsante: BACKTEST CONVERGENZA R3.9.4. Impostare ruote, data, inclusa/esclusa e numero estrazioni.
+Output finale nel box: budget fisso 10, adattivo uguale per caso, budget comune del periodo, confronti a coppie, fino a 30 esiti individuali con numeri effettivi usciti. Il budget comune del periodo esclude i casi con gruppo vuoto; il numero escluso e' mostrato. Le coppie hanno campioni potenzialmente diversi. Nessun risultato selezionato dopo aver visto l'esito. I riscontri sono descrittivi e non probabilita' di vincita. Le terne possono condividere numeri, quindi non sono indipendenti.
+CSV supplementari: CONGIUNTO_PARI_BUDGET.csv e CONGIUNTO_ESITI_EVIDENZA.csv.
+La selezione dei gruppi usa supporto algoritmico, rango segnali e rango EQ, prima dell'esito. La modifica dell'ordinamento cambia le selezioni rispetto a R3.9.3: non confrontare direttamente i risultati aggregati delle due versioni.
+Test: python -m unittest test_r394_pari test_convergenza_r39 test_r392_regressioni
+Verificato anche un caso reale BA 24/12/2026 inclusa, esito 28/12/2026, archivio incluso: nessun errore, A vuoto, confronti BC/BD/CD disponibili. Non verificata la GUI su Windows né il backtest di 30 estrazioni.

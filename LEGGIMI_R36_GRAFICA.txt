@@ -1,0 +1,2 @@
+TIMELINE R3.6 GRAFICA
+Avviare Timeline_R35.py, pulsante AUDIT MATTIA / ACQUAFRESCA nel pannello sinistro. Genera automaticamente i CSV mancanti e mostra i risultati. Se i CSV esistono li riutilizza: la modalità inclusa/esclusa non è verificabile dal nome. Per confronto coerente rimuovere o rinominare i CSV interessati prima di cambiare modalità. Il V.S. è sperimentale, non originale. Test GUI eseguito in ambiente Linux con display virtuale; Windows non testato.

@@ -1,0 +1,5 @@
+TIMELINE R3.9.1 — AC R1.4 PORTING
+Avvio: AVVIA_TIMELINE_R.bat
+Pulsante: BACKTEST CONVERGENZA R3.9.1
+Motore ac_r14.py: 544500 lorde / 405900 canoniche con 11 ruote sorgenti.
+Default: ritroso 40 date calendario archivio, ciclo 4, 7 casi, 4 colpi, 2 esclusi, soglia 100%, 6 ambate, peso .5. Parametri AC fissi in ac_r14.py; non ancora modificabili da GUI. Le ruote sorgenti sono tutte 11, indipendenti dalla selezione ruote destinazione. La modalità ESCLUSA sposta origine AC di una data calendario. OOS storico precedente all'origine; esito successivo Timeline su prossima estrazione attiva della ruota. Gruppi A-D usano top 6 AC combinata, non filtro OOS. CSV separati per classifiche e dettaglio AC. I conteggi non sono probabilità; porting non certificato formula originale ASU. Test: python -m unittest test_ac_r391 -v

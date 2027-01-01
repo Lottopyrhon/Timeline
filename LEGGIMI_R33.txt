@@ -1,0 +1,12 @@
+TIMELINE R3.3 — emulatore sperimentale
+AVVIO WINDOWS: estrarre tutto, doppio clic AVVIA_R33.bat (Python 3.10+).
+Archivio locale predefinito: Estrazionales lotto.txt. Non richiede librerie Python esterne.
+Classifica: 860 per ruota, DIM06/DIM07; V.S. emulato v1.2, NON originale.
+Audit eventi: una ruota, terna e data; output confronto.csv e dettaglio.csv nella sottocartella audit_mattia.
+Apri CSV: scegliere classifica o dettaglio per vedere tutte le colonne.
+I motori originali non sono stati alterati. Il launcher usa emulatore_timeline.py e audit_finestre_mattia.py.
+Eventi Mattia: ipotesi individuale 6/13/73 uscite, 18 estrazioni; non sostituisce eventi originali.
+Limitazioni: settimane 18/6/18, gruppi e V.S. ASU non certificati. Nazionale disponibile se attiva.
+Prestazioni: nessuna accelerazione del motore promessa; GUI non collaudata su Windows in questa sessione.
+Collaudi effettuati: CRC ZIP input, Napoli DIM06 singola terna, audit Napoli, compilazione Python. Regressione 17200 non rieseguita.
+File originali, audit, risultati e versioni precedenti conservati. I vecchi manifest descrivono R3.2; vedere MANIFEST_R33.sha256.

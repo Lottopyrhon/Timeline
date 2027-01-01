@@ -1,0 +1,5 @@
+TIMELINE R3.6.3 — AUDIT VS AUTOCALIBRANTE
+Avvio: AVVIA_TIMELINE_R.bat
+Selezionare data, ruote e DIM; premere AUDIT VS.
+Il modulo diagnostico analizza media, dispersione, ampiezza, concentrazione ambi e intersezione TOP10.
+Il modulo apprendimento usa casi_mattia_acquafresca.csv (RUOTA;DATA;DIM;TERNA;VS_ORIGINALE), feature grezze, Ridge alpha 10 e divisione cronologica per data. I riferimenti storici sono sempre calcolati con data inclusa; non usa riferimenti futuri rispetto alla data selezionata. Servono almeno 3 date distinte per DIM; raccomandati molti più casi. Il candidato non modifica il motore operativo. Un miglioramento sul test non dimostra la formula ASU. Output in risultati_r362/AUDIT_VS: APPRENDIMENTO_VS.txt, VALIDAZIONE_VS.csv, MODELLI_VS.json, RIFERIMENTI_ESCLUSI.csv (se presenti), oltre ai rapporti audit. I file possono essere sovrascritti da una nuova esecuzione. Collaudo grafico Windows e test completo con dati originali multipli non eseguiti.

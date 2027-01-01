@@ -1,0 +1,6 @@
+TIMELINE R3.4 sperimentale
+Avvio Windows: AVVIA_R34.bat (Python 3.10+).
+Motore eventi indicizzato, CSV compatibili con R3.3 sul test BA documentato.
+Doppio clic su una riga CSV per vedere tutti i campi.
+Risultati in risultati_r34. V.S. emulato, non ASU.
+Leggere COLLAUDO_R34.txt per limiti e prove.

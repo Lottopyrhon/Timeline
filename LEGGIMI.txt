@@ -1,0 +1,7 @@
+R408.4 - solo formattazione TOP10 finale
+1. Chiudere Timeline.
+2. Copiare INSTALLA_R4084.bat e applica_patch.py nella cartella di Timeline_R35.py.
+3. Avviare INSTALLA_R4084.bat.
+4. Riaprire Timeline e controllare la scheda Dettagli (testo).
+Backup: Timeline_R35.py.bak_R4084. Per ripristinare, chiudere Timeline e sostituire il .py con una copia del backup.
+Non modifica motore, formule, ordine, valori VS o altre tabelle. Richiede Python 3 con comando py. La patch verifica la struttura locale, non un hash. Testata su fixture, non sulla GUI Windows o sul file raw GitHub.
