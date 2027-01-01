@@ -1,0 +1,5 @@
+TIMELINE R3.9.8 - ESITO CHIARO
+Avvio: AVVIA_TIMELINE_R.bat
+Percorso: 1 Aggiorna archivio, 2 data e ruote, 3 Calcola esito, 4 Controlla sul passato, poi SALVA TUTTO.
+Scheda "Esito chiaro": terna, ambo, ambata e grafici. Scheda "Dettagli": testo completo.
+Gli altri pulsanti sono in "Strumenti avanzati". Motore di calcolo invariato rispetto a R3.9.7.

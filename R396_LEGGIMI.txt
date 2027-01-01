@@ -1,0 +1,9 @@
+TIMELINE R3.9.6 — ESITO PREDOMINANTE STRUTTURALE
+Avvio Windows: AVVIA_TIMELINE_R.bat
+Base: R3.9.5 completa, archivio e moduli precedenti conservati.
+
+ESITO FINALE: modalità predefinita STRUTTURALE.
+Unica ruota selezionata tra quelle impostate; terna, ambo e ambata coerenti.
+Pesi fissi esplorativi: 35% consenso percentili DIM06/07, 20% accordo, 30% supporto AC R1.4 normalizzato per ruota, 15% quota numeri con segnale AC. Fonti AC: ruote disponibili nell'archivio alla data origine; validazione interna del motore R1.4. Ambo e ambata scelti dal supporto AC. Parità risolta deterministicamente.
+CSV in risultati_R396/AAAAMMGG: esito, classifica terne e dettagli AC della ruota vincente. Le altre regole restano selezionabili. Backtest esito include anche la nuova regola, confronto storico per ruota come nella base; non certifica la selezione globale. Nessun segnale AC: indicato nel box, contributo zero. V.S. emulato, non originale ASU. Nessuna probabilità garantita.
+Verifiche: sintassi, 4 test esistenti, prova archivio reale Bari con AC attivo. GUI Windows e calcolo completo di tutte le ruote non collaudati. Pesi non ottimizzati né validati prospetticamente.

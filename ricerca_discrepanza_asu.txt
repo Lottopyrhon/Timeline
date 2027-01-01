@@ -1,0 +1,16 @@
+RICERCA SECONDA DISCREPANZA ASU
+Archivio: archivio_asu_variante_A2.txt
+Riferimento: 2026-06-18
+Periodo testato: 2024-11-19 - 2026-06-18
+Date candidate: 329
+BASE: {11: [5, 12, 60], 63: [4, 9, 49], 64: [7, 12, 50]}
+Coincidenze BASE: 8/9
+Errore BASE: 1
+
+CANDIDATE PERFETTE 9/9:
+Nessuna esclusione singola raggiunge 9/9.
+
+Totale perfette: 0
+Totale migliorative: 0
+
+NOTA: esclusioni sperimentali, non correzioni storiche dimostrate.

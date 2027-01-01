@@ -1,0 +1,52 @@
+{
+  "versione": "3.2",
+  "ruota": "RO",
+  "data_richiesta": "2026-06-18",
+  "ultima_estrazione_usata": "2026-06-18",
+  "include_data": true,
+  "dimensione": 7,
+  "finestre_estrazioni_attive": [
+    12,
+    24,
+    36,
+    48,
+    60,
+    232
+  ],
+  "popolazione": "860",
+  "corpi": 860,
+  "righe_output": 1,
+  "sha256_archivio": "e437ff0f288dea1c4d745b7df7e2dc6ff609f4ea61efca25e44ab1b35ee91cb2",
+  "versi": [
+    "asc",
+    "asc",
+    "asc",
+    "asc",
+    "asc",
+    "asc",
+    "asc",
+    "asc",
+    "asc",
+    "asc",
+    "asc",
+    "asc",
+    "desc"
+  ],
+  "limiti": [
+    "Popolazione 860 ipotetica",
+    "Spaziali DIM06: blocchi coperti; DIM07: estrazioni coperte; non certificato ASU",
+    "Temporali: presenze cumulative",
+    "Peso: posizione della decima uscita recente",
+    "Ordine: somma sperimentale dei ranghi, non V.S.",
+    "Eventi DIM18 e DIM07 per ruota implementati secondo la procedura descritta nel forum; variante tutte le ruote non implementata",
+    "VS_AUTORE e VS_STIMATO lasciati vuoti"
+  ],
+  "versione_integrata": "3.0",
+  "finestre_blocchi": null,
+  "estrazioni_per_blocco": null,
+  "stato_dim06": "modulo integrato, benchmark da eseguire su archivio reale",
+  "stato_dim07": "algoritmo precedente conservato, non certificato ASU",
+  "VS_AUTORE": "solo riferimento fornito",
+  "VS_STIMATO": "non implementato",
+  "top10_csv": "verifica_eventi_originali_top10.csv"
+}

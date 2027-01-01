@@ -1,0 +1,20 @@
+SHA256 311f37765af20d8a1a8d19d2670da735ad477f05343f6c6f3ef48c1446eb5626
+BA 22/12/2026 DIM6 INCLUSA: S=[2, 7, 13, 21, 27, 42] OK T=[3, 11, 20, 38, 50, 67] P_ruota=494
+BA 22/12/2026 DIM6 ESCLUSA: S=[1, 6, 13, 23, 30, 44] NON COINCIDE T=[1, 9, 18, 37, 48, 65] P_ruota=526
+FI 05/09/2026 DIM6 INCLUSA: S=[4, 7, 11, 18, 27, 43] OK T=[5, 10, 16, 26, 39, 62] P_ruota=700
+FI 05/09/2026 DIM6 ESCLUSA: S=[2, 5, 10, 17, 25, 41] NON COINCIDE T=[3, 8, 14, 24, 37, 61] P_ruota=737
+NA 19/12/2026 DIM6 INCLUSA: S=[2, 5, 12, 19, 26, 40] OK T=[3, 8, 18, 27, 38, 58] P_ruota=764
+NA 19/12/2026 DIM6 ESCLUSA: S=[1, 4, 11, 18, 24, 38] NON COINCIDE T=[1, 6, 16, 26, 36, 56] P_ruota=780
+RO 18/06/2026 DIM7 INCLUSA: S=[2, 3, 4, 6, 6, 24] NON COINCIDE T=[3, 4, 5, 7, 7, 27] P_ruota=720
+RO 18/06/2026 DIM7 ESCLUSA: S=[1, 2, 3, 5, 5, 23] NON COINCIDE T=[1, 2, 3, 5, 5, 25] P_ruota=791
+Peso tutte, eventi di riferimento e V.S. non certificati da questo benchmark.
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.

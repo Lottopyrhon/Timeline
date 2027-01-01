@@ -1,0 +1,5 @@
+TIMELINE R 3.5 - PACCHETTO FINALE AGGIORNATO
+
+Aggiunta funzione GUI: TOP 10 - VS CRESCENTE.
+Seleziona il CSV *_classifica.csv della ruota/dimensione: mostra le 10 terne con VS_EMULATO numericamente più basso, in ordine crescente.
+Il VS è emulato e sperimentale, non il V.S. originale ASU.

@@ -1,0 +1,12 @@
+TIMELINE R400 - LABORATORIO V.S.
+Base: ZIP R399 fornito dall'utente, cartella interna originaria TIMELINE_R397_COMPLETA conservata.
+Avvio: AVVIA_TIMELINE_R.bat
+Nuovo pulsante: LAB V.S. DIM06/07 nella sezione AUDIT VS.
+Il motore e la grafica R399 sono conservati. Il laboratorio è separato e non modifica il punteggio operativo.
+Test: python -m unittest test_vs_lab_r400 -v
+Roma 18/06/2026: S=179, massa=1253, T=1093, E=207, D=1479, P=802, K=1624, C=145, F03=2136.
+K è la massa dell'ultima finestra, non la somma di tutte le finestre.
+F03 e F04 sono ipotesi, non V.S. originale certificato. DIM06 è una estensione non verificata.
+I valori Roma sono trascritti dalla discussione precedente, non verificati nuovamente sul forum.
+Benchmark archivio: controllare R400_BENCHMARK_ARCHIVIO.txt.
+Interfaccia grafica non avviata in ambiente Windows durante il confezionamento.

@@ -1,0 +1,4 @@
+R3.9.7 - base R396 completa recuperata dalla Libreria.
+Avvio: AVVIA_TIMELINE_R.bat
+Regola strutturale: consenso 30%, accordo 15%, AC 25%, convergenza 15%, ritardi 15%.
+Ritardi: 60% individuali saturati a 5 concorsi, 40% ambi saturati a 30. Soglie esplorative, non calibrate. Terna riportata separatamente. Nessuna garanzia predittiva. I CSV ereditati conservano intestazione R396; nuove informazioni visibili nel box. Backtest ereditato non certifica la scelta globale.

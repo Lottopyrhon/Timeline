@@ -1,0 +1,4 @@
+TIMELINE R3.9.9
+ELABORAZIONE COMPLETA: DIM06, DIM07, AC R1.4, convergenza, ritardi ed esito in un solo comando.
+CSV in risultati_R399/data/INCLUSA o ESCLUSA. Scelta unica in registro_esiti_globali.csv; registro_esiti.csv resta diagnostico.
+Pesi invariati. E.Q DIM (V.G.) resta una verifica separata e non entra nel punteggio.

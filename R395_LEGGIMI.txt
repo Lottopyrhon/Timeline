@@ -1,0 +1,4 @@
+TIMELINE R3.9.5 — base R3.9.4 recuperata
+Avvio: AVVIA_TIMELINE_R.bat
+Modifiche: box sintetico per BACKTEST CONVERGENZA, avanzamento ridotto, apertura cartella risultati, report e CSV derivati automatici. Calcoli del motore backtest_congiunto.py non modificati.
+I report R395 si aggiungono ai CONGIUNTO originali. N/D significa denominatore nullo. La GUI Windows non è stata collaudata in questa sessione. Test Python di sintassi, regressione R394 e report sintetico eseguiti.
