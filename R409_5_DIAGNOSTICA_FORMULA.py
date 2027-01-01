@@ -116,7 +116,7 @@ def main():
         if k not in rows[0]:
             raise SystemExit(f"Colonna richiesta assente: {k}")
     results = [analizza(r) for r in rows]
-    fields = list(results[0])
+    fields = list(dict.fromkeys(k for result in results for k in result.keys()))
     with Path(args.output).open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, delimiter=";")
         w.writeheader()
