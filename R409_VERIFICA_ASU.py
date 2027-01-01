@@ -28,6 +28,31 @@ ROMA = {
     },
 }
 
+def misura_dim07_blocchi(rows, terna, finestre, fase=0):
+    """Ipotesi DIM07: finestre espresse in blocchi di 6 estrazioni.
+    Le fasi 1..5 sono diagnostiche, non una correzione certificata.
+    """
+    rev = [set(nums) for _, nums in reversed(rows)]
+    gruppo = set(terna)
+    hits = [len(nums & gruppo) for nums in rev]
+    spaziali, temporali = [], []
+    for blocchi in finestre:
+        inizio = fase
+        fine = min(len(rev), fase + blocchi * 6)
+        coperti = 0
+        for pos in range(inizio, fine, 6):
+            if any(hits[pos:min(pos + 6, fine)]):
+                coperti += 1
+        spaziali.append(coperti)
+        temporali.append(sum(hits[inizio:fine]))
+    return spaziali, temporali
+
+def diagnostica_fasi_dim07(rows, terna, finestre):
+    out = {}
+    for fase in range(6):
+        s, t = misura_dim07_blocchi(rows, terna, finestre, fase)
+        out[str(fase)] = {"spaziali": s, "temporali": t}
+    return out
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("archivio", help="Archivio unificato Lotto, formato a 7 campi")
@@ -52,7 +77,13 @@ def main():
     if a.dim == 6:
         from dim06_verificata import prepara
         prof = prepara(prof)
-    s, tt, pesi = timeline_r.misura(t, rev, prof, fin, a.dim)
+    s_precedenti, tt_precedenti, pesi = timeline_r.misura(t, rev, prof, fin, a.dim)
+    if a.dim == 7:
+        s, tt = misura_dim07_blocchi(rows, t, fin, fase=0)
+        fasi_dim07 = diagnostica_fasi_dim07(rows, t, fin)
+    else:
+        s, tt = s_precedenti, tt_precedenti
+        fasi_dim07 = None
     eventi_lento = misura_eventi_ruota(rows, t)
     eventi_fast = misura_eventi_veloci(prepara_eventi(rows), t)
 
@@ -64,6 +95,10 @@ def main():
         "ruota": w, "data": d.isoformat(), "terna": "-".join(f"{n:02}" for n in t),
         "dim": a.dim, "estrazioni_attive_incluse": len(rows),
         "spaziali": list(s), "temporali": list(tt),
+        "spaziali_precedente_per_estrazione": list(s_precedenti),
+        "temporali_precedenti_per_estrazione": list(tt_precedenti),
+        "diagnostica_allineamento_blocchi_dim07": fasi_dim07,
+        "unita_dim07": "blocchi da 6 estrazioni (ipotesi da verificare)" if a.dim == 7 else "blocchi DIM06",
         "peso_ruota_individuale": pesi,
         "peso_ruota": sum(pesi) if all(x is not None for x in pesi) else None,
         "eventi_lento": eventi_lento,
@@ -92,6 +127,8 @@ def main():
         report["riferimento_ASU"] = {
             "VS_AUTORE": ref["vs_autore"],
             "spaziali": list(ref["spaziali"]), "temporali": list(ref["temporali"]),
+            "spaziali_precedente_per_estrazione": list(s_precedenti),
+            "temporali_precedenti_per_estrazione": list(tt_precedenti),
             "peso_ruota_individuale": list(ref["peso_ruota_individuale"]),
             "peso_ruota": ref["peso_ruota"],
             "peso_tutte_individuale": list(ref["peso_tutte_individuale"]),
