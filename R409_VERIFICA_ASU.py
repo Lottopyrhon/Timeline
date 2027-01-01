@@ -23,8 +23,8 @@ ROMA = {
     "peso_ruota_individuale": (188, 287, 245), "peso_ruota": 720,
     "peso_tutte_individuale": (26, 36, 20), "peso_tutte": 82,
     "eventi": {
-        "E7_N1": (4, 12, 60), "E7_N2": (4, 9, 49), "E7_N3": (7, 12, 50),
-        "E7_ANY": (18, 38, 73), "E7_SELF": (4, 8, 45),
+        "E18_N1": (4, 12, 60), "E18_N2": (4, 9, 49), "E18_N3": (7, 12, 50),
+        "E18_ANY": (18, 38, 73), "E18_SELF": (4, 8, 45),
     },
 }
 
@@ -84,8 +84,8 @@ def main():
         }
         for key, expected in ref["eventi"].items():
             fam = key.split("_")[1]
-            vals_slow = [eventi_lento[f"E7_{fam}_{i}"] for i in (1, 2, 3)]
-            vals_fast = [eventi_fast[f"E7_{fam}_{i}"] for i in (1, 2, 3)]
+            vals_slow = [eventi_lento[f"E18_{fam}_{i}"] for i in (1, 2, 3)]
+            vals_fast = [eventi_fast[f"E18_{fam}_{i}"] for i in (1, 2, 3)]
             checks[f"eventi_{fam}_lento"] = vals_slow == list(expected)
             checks[f"eventi_{fam}_fast"] = vals_fast == list(expected)
             checks[f"eventi_{fam}_fast_vs_lento"] = vals_fast == vals_slow
@@ -101,7 +101,7 @@ def main():
         report["intermedi_ruota_conformi"] = all(checks.values())
         report["limiti"] = [
             "Peso tutte non implementato: non sostituire con una stima.",
-            "La verifica degli eventi vale solo se i confronti E7 risultano tutti True.",
+            "I riferimenti pubblicati per gli eventi sono confrontati con la finestra 18; DIM07 resta una misura separata.",
             "La formula che trasforma gli intermedi nel V.S. 2136 non è nota.",
             "Un singolo caso non dimostra accuratezza generale né il 98%.",
         ]
