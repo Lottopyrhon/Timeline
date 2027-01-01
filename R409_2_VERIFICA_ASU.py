@@ -4,7 +4,7 @@
 Non modifica R408 e NON calcola il V.S. originale.
 Uso:
   py R409_2_VERIFICA_ASU.py "Estrazionales lotto.txt"
-  py R409_VERIFICA_ASU.py "Estrazionales lotto.txt" --ruota RO --data 18/06/2026 --terna 11-63-64
+  py R409_2_VERIFICA_ASU.py "Estrazionales lotto.txt" --ruota RO --data 18/06/2026 --terna 11-63-64
 """
 from __future__ import annotations
 import argparse
