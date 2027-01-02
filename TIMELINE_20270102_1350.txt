@@ -1,0 +1,28 @@
+﻿Scegli data, ruote e dimensione, poi premi un pulsante.
+Tutti i risultati compaiono qui; alla fine usa SALVA TUTTO.
+
+══════════════════════════════════════════════════════════════════════════════
+  CALCOLO CLASSIFICHE  |  data 31/12/2026  |  estrazione della data INCLUSA
+  Archivio: Estrazionales lotto.txt
+══════════════════════════════════════════════════════════════════════════════
+Milano      DIM06  calcolate 860 terne
+Milano      DIM07  calcolate 860 terne
+
+RUOTA      DIM   MIGLIORE TERNA     V.S.    EVENTI   AMBO BASE
+Milano     6     48-61-75           3178     73.51   48-75
+Milano     7     32-48-65           3154     53.85   32-65
+
+Fine: 2 classifiche su 2.
+
+══════════════════════════════════════════════════════════════════════════════
+  CALCOLO CLASSIFICHE  |  data 24/12/2026  |  estrazione della data INCLUSA
+  Archivio: Estrazionales lotto.txt
+══════════════════════════════════════════════════════════════════════════════
+Milano      DIM06  calcolate 860 terne
+Milano      DIM07  calcolate 860 terne
+
+RUOTA      DIM   MIGLIORE TERNA     V.S.    EVENTI   AMBO BASE
+Milano     6     29-70-78           3188     76.56   29-70
+Milano     7     65-70-85           3372     55.53   70-85
+
+Fine: 2 classifiche su 2.
