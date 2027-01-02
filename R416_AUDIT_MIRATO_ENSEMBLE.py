@@ -224,10 +224,18 @@ def main():
     }
     write_csv(folder/"R416_TERNE_DIAGNOSTICA.csv",per_terna)
     write_csv(folder/"R416_COPPIE_ERRORI.csv",wrong_pairs)
-    write_csv(folder/"R416_SOVRAPPOSIZIONI.csv",overlap_rows+[
-        {"numeri_condivisi":"COPPIA_NUMERI","coppie":r["confronti"],"corrette":r["corrette"],
-         "errate":r["errate"],"parita":"","accuratezza_pairwise":r["accuratezza"]}
-        for r in shared_rows])
+    combined_overlap = [
+        {"tipo":"NUMERI_COMUNI_TRA_TERNE","chiave":str(r["numeri_condivisi"]),
+         "confronti":r["coppie"],"corrette":r["corrette"],"errate":r["errate"],
+         "parita":r["parita"],"accuratezza":r["accuratezza_pairwise"]}
+        for r in overlap_rows
+    ] + [
+        {"tipo":"COPPIA_NUMERI_CONDIVISA","chiave":r["coppia_numeri"],
+         "confronti":r["confronti"],"corrette":r["corrette"],"errate":r["errate"],
+         "parita":"","accuratezza":r["accuratezza"]}
+        for r in shared_rows
+    ]
+    write_csv(folder/"R416_SOVRAPPOSIZIONI.csv",combined_overlap)
     (folder/"R416_RAPPORTO.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False,indent=2))
     print("Creati: R416_TERNE_DIAGNOSTICA.csv, R416_COPPIE_ERRORI.csv, R416_SOVRAPPOSIZIONI.csv, R416_RAPPORTO.json")
