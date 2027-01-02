@@ -9,7 +9,7 @@ lo ricostruisce dall'identità dell'ensemble e lo marca come riparato.
 Uso:
  py R424_AUDIT_NUMERICO.py TIMELINE_20270102_1350.txt
 """
-import argparse, csv, json, math
+import argparse, csv, json, math, urllib.request
 from pathlib import Path
 
 C1 = "PRED_SENZA_S_BASE6"
@@ -41,7 +41,19 @@ def main():
     args = ap.parse_args()
     src = Path(args.input)
     if not src.is_file():
-        raise FileNotFoundError("File input non trovato: " + str(src))
+        # Recupero automatico dall'archivio GitHub del progetto.
+        url = "https://raw.githubusercontent.com/Lottopyrhon/Timeline/main/" + src.name
+        print("File locale non trovato; scarico da GitHub:", url)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Timeline-R424-Audit"})
+            with urllib.request.urlopen(req, timeout=30) as response:
+                payload = response.read()
+            src.write_bytes(payload)
+            print("Download completato:", src)
+        except Exception as exc:
+            raise FileNotFoundError(
+                "File non presente in locale e download GitHub non riuscito: " + str(exc)
+            )
     with src.open("r", encoding="utf-8-sig", newline="") as f:
         sample = f.read(8192)
     delim = ";" if sample.count(";") >= sample.count(",") else ","
