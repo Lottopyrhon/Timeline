@@ -58,7 +58,7 @@ class App:
         self.cerca = tk.StringVar()
         self.csv_extra = tk.BooleanVar(value=False)
         self.ruote = {s: tk.BooleanVar(value=True) for s, _ in RUOTE}
-        self.regola = tk.StringVar(value=esito_finale.REGOLE["STRUTTURALE"])
+        self.regola = tk.StringVar(value="R422 — Ensemble (punteggio previsto crescente)")
         self.quante = tk.StringVar(value="30")
         self.intestazione()
         self.corpo()
@@ -181,8 +181,8 @@ class App:
         r2.grid(row=2, column=0, columnspan=4, sticky="ew", pady=(8, 0))
         self.bottone(r2, "🎯  ESITO FINALE", ROSSO, lambda: self.avvia_esito("finale")).pack(side="left", padx=3)
         tk.Label(r2, text="Regola:", bg=BG, fg=TXT).pack(side="left", padx=(8, 3))
-        ttk.Combobox(r2, textvariable=self.regola, values=list(esito_finale.REGOLE.values()),
-                     state="readonly", width=24).pack(side="left")
+        ttk.Combobox(r2, textvariable=self.regola, values=list(esito_finale.REGOLE.values()) + ["R422 — Ensemble (punteggio previsto crescente)"],
+                     state="readonly", width=42).pack(side="left")
         self.bottone(r2, "✔  VERIFICA STORICA", VIOLA, lambda: self.avvia_esito("verifica")).pack(side="left", padx=(12, 3))
         tk.Label(r2, text="su", bg=BG, fg=TXT).pack(side="left")
         tk.Spinbox(r2, from_=15, to=300, increment=15, textvariable=self.quante, width=5).pack(side="left", padx=3)
@@ -591,7 +591,14 @@ class App:
         except ValueError as e:
             messagebox.showerror("Parametri", str(e))
             return
-        p["regola"] = next(k for k, v in esito_finale.REGOLE.items() if v == self.regola.get())
+        selezione_regola = self.regola.get()
+        if selezione_regola == "R422 — Ensemble (punteggio previsto crescente)":
+            if modo == "verifica":
+                messagebox.showinfo("R422", "R422 è disponibile come classificatore operativo. La verifica storica multiregola R408 non lo include: usa CALCOLA CLASSIFICA R422 nella finestra dedicata.")
+                return
+            self.apri_r422_gui()
+            return
+        p["regola"] = next(k for k, v in esito_finale.REGOLE.items() if v == selezione_regola)
         if modo == "verifica" and p["regola"] == "R407":
             messagebox.showerror("Verifica R407", "Il backtest storico dedicato R407 non è ancora implementato. La verifica R406 resta disponibile selezionando una delle regole R406."); return
         p["dimensione"] = self.dim.get()
