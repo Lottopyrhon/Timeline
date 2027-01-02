@@ -78,7 +78,7 @@ def add(records,w,d,t,vs,source,priority,extra=""):
 
 def main():
     records=[]
-    base=read_csv(Path(BASE_FILE))
+    base=read_csv(download(BASE_FILE))
     for r in base:
         d=r["data"].strip()
         dd,mm,yy=d.split("/")
