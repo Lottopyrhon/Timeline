@@ -14,6 +14,7 @@ import eq_dim_avanzata
 import timeline_r
 import vista_esito
 import vista_vs_lab_r400
+import vista_r422
 
 BASE = Path(__file__).resolve().parent
 RUOTE = [("BA", "Bari"), ("CA", "Cagliari"), ("FI", "Firenze"), ("GE", "Genova"),
@@ -196,6 +197,8 @@ class App:
         self.vista = vista_esito.Vista(self.schede)
         box = tk.Frame(self.schede, bg="#171a33")
         self.schede.add(self.vista, text="  Esito chiaro  ")
+        self.vista_r422 = vista_r422.VistaR422(self.schede, self.archivio, self.data)
+        self.schede.add(self.vista_r422, text="  R422 Ensemble  ")
         self.schede.add(box, text="  Dettagli (testo)  ")
         self.font_testo = tkfont.Font(family="Consolas", size=12)
         self.font_grassetto = tkfont.Font(family="Consolas", size=12, weight="bold")
@@ -886,13 +889,10 @@ class App:
 
 
     def apri_r422_gui(self):
-        """Apre la finestra dedicata al classificatore ensemble R422."""
-        script = BASE / "R422_GUI.py"
-        if not script.is_file():
-            messagebox.showerror("R422", f"File mancante: {script.name}\\nCopialo in {BASE}")
-            return
-        subprocess.Popen([sys.executable, str(script), "--archivio", self.archivio.get().strip(),
-                          "--data", self.data.get().strip()], cwd=BASE)
+        """Mostra R422 nella scheda integrata della finestra principale."""
+        self.schede.select(self.vista_r422)
+        self.vista_r422.ruota.set(next((r for r, v in self.ruote.items() if v.get()), "BA"))
+        self.vista_r422.dim.set("7" if self.dim.get() == "entrambe" else self.dim.get())
 
     def apri_lab_r3(self):
         """Apre il confronto sulle 11 ruote con archivio e data di questa finestra."""
