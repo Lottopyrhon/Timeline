@@ -1,0 +1,17 @@
+{
+  "motore": "R423_DATASET_RIFERIMENTI",
+  "righe_input": 117,
+  "casi_unici_utilizzabili": 95,
+  "gruppi": 10,
+  "duplicati_o_conflitti_auditati": 22,
+  "distribuzione_fonti": {
+    "H03": 15,
+    "H01": 13,
+    "H02": 17,
+    "B01": 20,
+    "P01": 10,
+    "P02": 20
+  },
+  "regola": "chiave ruota+data+terna; prevale priorità più alta; conflitti alla stessa priorità esclusi",
+  "R408_modificato": false
+}
