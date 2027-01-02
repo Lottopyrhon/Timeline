@@ -4,8 +4,8 @@
 
 Input:
   BENCHMARK_BASE_40.csv
-  R409_3_BENCHMARK_ASU.csv
-  R409_4_BENCHMARK_ASU.csv
+  R423_RIFERIMENTI_STORICI_01.csv
+  R423_RIFERIMENTI_STORICI_02.csv
 
 I due CSV storici mancanti vengono scaricati automaticamente dal repository.
 Output:
@@ -24,8 +24,8 @@ from collections import Counter
 BASE_URL = "https://raw.githubusercontent.com/Lottopyrhon/Timeline/main/"
 BASE_FILE = "BENCHMARK_BASE_40.csv"
 SOURCES = {
-    "R409_3_BENCHMARK_ASU.csv": ("RO", "2026-06-18", "H01", 2),
-    "R409_4_BENCHMARK_ASU.csv": ("RO", "2026-06-18", "H02", 2),
+    "R423_RIFERIMENTI_STORICI_01.csv": ("RO", "2026-06-18", "H01", 2),
+    "R423_RIFERIMENTI_STORICI_02.csv": ("RO", "2026-06-18", "H02", 2),
 }
 # Gruppo storico aggiuntivo, data 02/12/2025.
 HISTORICAL = [
@@ -83,7 +83,7 @@ def main():
         d=r["data"].strip()
         dd,mm,yy=d.split("/")
         add(records,r["ruota"].strip(),f"{yy}-{mm}-{dd}",r["terna"],
-            r["vs_mattia"],"B01",1,"base iniziale")
+            r["vs_riferimento"],"B01",1,"base iniziale")
 
     for name,(wheel,day,source,priority) in SOURCES.items():
         rows=read_csv(download(name))
