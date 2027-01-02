@@ -32,7 +32,7 @@ SOURCE_POST = "#3.110"
 TEST_GROUP = ("BA", "2026-12-22")
 
 # Trascrizione letterale della lista ASU: prime 20 terne, ordine V.S. crescente,
-# Bari 22/12/2026, classifica singola ruota (V.S. 860).
+# Bari 22/12/2026, lista progressiva per ruota. La scala 860 e' coerente con la successiva spiegazione ASU, ma non e' esplicitata nel post #3.110.
 ASU = [
     ("21-44-61", 2266),
     ("05-21-61", 2648),
@@ -309,9 +309,10 @@ def main():
         "motore":"R411_TUTTO_IN_UNO",
         "esecuzione":datetime.now().isoformat(timespec="seconds"),
         "fonte":{"forum":FORUM,"post":SOURCE_POST,"autore":"As-universo",
-                 "data":"22/12/2026","ruota":"BA","ambito":"V.S. 860 singola ruota"},
+                 "data":"22/12/2026","ruota":"BA","ambito":"lista progressiva per ruota, 20 righe; scala 860 da considerare coerente ma non esplicitata nel post #3.110"},
         "archivio_sha256":archive_sha,
         "casi_ASU":20,"casi_nuovi_rispetto_benchmark_Mattia":10,
+        "cautela_fonte":"Il post #3.110 pubblica 20 righe in ordine progressivo ma non nomina esplicitamente la scala 860; la successiva spiegazione #3.142 distingue la scansione 8600 e quella 860 per singola ruota. Interpretare quindi il test come condizionato alla corretta attribuzione della lista alla scala 860.",
         "casi_sovrapposti_con_benchmark_Mattia":10,
         "training_casi":len(train),"training_gruppi":sorted({r["ruota"]+" "+r["data"] for r in train}),
         "gruppo_test_escluso_integralmente_dal_training":"BA 22/12/2026",
