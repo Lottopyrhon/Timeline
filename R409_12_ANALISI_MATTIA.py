@@ -102,8 +102,12 @@ def main():
         w=csv.DictWriter(f,fieldnames=["ambito","gruppo","feature","n","spearman"],delimiter=";")
         w.writeheader()
         for r in results:
-            if r["spearman"] is not None: r["spearman"] = f'{r["spearman"]:.6f}'
-            w.writerow(r)
+            out_row = dict(r)
+            if out_row["spearman"] is not None:
+                out_row["spearman"] = f'{float(out_row["spearman"]):.6f}'
+            else:
+                out_row["spearman"] = ""
+            w.writerow(out_row)
     print(json.dumps({
         "motore":"R409_12_ANALISI_MATTIA",
         "casi":len(rows),"gruppi":len(groups),
