@@ -134,7 +134,7 @@ def main():
             train_x.append(f);train_y.append(float(r["vs_mattia"]))
     # Target rank normalizzato entro ciascun gruppo, come R410.
     target=[None]*len(train_x); offset=0
-    for group in grouped.values():
+    for (w,d),group in sorted(grouped.items()):
         vals=[float(r["vs_mattia"]) for r in group]; rr=ranks(vals); den=max(1,len(vals)-1)
         for j,v in enumerate(rr):target[offset+j]=(v-1.0)/den
         offset+=len(group)
