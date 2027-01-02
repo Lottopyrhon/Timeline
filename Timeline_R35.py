@@ -15,6 +15,7 @@ import timeline_r
 import vista_esito
 import vista_vs_lab_r400
 import vista_r422
+import vista_r426
 
 BASE = Path(__file__).resolve().parent
 RUOTE = [("BA", "Bari"), ("CA", "Cagliari"), ("FI", "Firenze"), ("GE", "Genova"),
@@ -199,6 +200,8 @@ class App:
         self.schede.add(self.vista, text="  Esito chiaro  ")
         self.vista_r422 = vista_r422.VistaR422(self.schede, self.archivio, self.data)
         self.schede.add(self.vista_r422, text="  R422 Ensemble  ")
+        self.vista_r426 = vista_r426.VistaR426(self.schede)
+        self.schede.add(self.vista_r426, text="  Incrocio R426  ")
         self.schede.add(box, text="  Dettagli (testo)  ")
         self.font_testo = tkfont.Font(family="Consolas", size=12)
         self.font_grassetto = tkfont.Font(family="Consolas", size=12, weight="bold")
@@ -893,6 +896,10 @@ class App:
         self.schede.select(self.vista_r422)
         self.vista_r422.ruota.set(next((r for r, v in self.ruote.items() if v.get()), "BA"))
         self.vista_r422.dim.set("7" if self.dim.get() == "entrambe" else self.dim.get())
+
+    def apri_r426_gui(self):
+        """Mostra l’audit incrociato R426 nella scheda integrata."""
+        self.schede.select(self.vista_r426)
 
     def apri_lab_r3(self):
         """Apre il confronto sulle 11 ruote con archivio e data di questa finestra."""
