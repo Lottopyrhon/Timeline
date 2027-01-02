@@ -142,6 +142,7 @@ class App:
         self.bottone(f, "+ V.S. ORIGINALE", GRIGIO, self.aggiungi_riferimento).pack(side="left")
         self.bottone(f, "CONFRONTO V.S. ASU R408", ROSA, self.avvia_validazione_r408).pack(fill="x", pady=(6,0))
         self.bottone(f, "LAB V.S. DIM06/07", VIOLA, lambda: vista_vs_lab_r400.apri(self), blocca=False).pack(fill="x", pady=(6,0))
+        self.bottone(f, "R422 ENSEMBLE - NUOVO CLASSIFICATORE", VERDE, self.apri_r422_gui, blocca=False).pack(fill="x", pady=(6,0))
 
         passi = tk.Frame(dx, bg=BG)
         passi.pack(fill="x")
@@ -875,6 +876,16 @@ class App:
             scrivi("".join(c.ljust(n) for c, n in zip(col, largh)), "testa")
             for r in righe:
                 scrivi("".join(r[c].ljust(n) for c, n in zip(col, largh)))
+
+
+    def apri_r422_gui(self):
+        """Apre la finestra dedicata al classificatore ensemble R422."""
+        script = BASE / "R422_GUI.py"
+        if not script.is_file():
+            messagebox.showerror("R422", f"File mancante: {script.name}\\nCopialo in {BASE}")
+            return
+        subprocess.Popen([sys.executable, str(script), "--archivio", self.archivio.get().strip(),
+                          "--data", self.data.get().strip()], cwd=BASE)
 
     def apri_lab_r3(self):
         """Apre il confronto sulle 11 ruote con archivio e data di questa finestra."""
