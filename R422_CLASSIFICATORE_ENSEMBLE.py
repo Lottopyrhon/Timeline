@@ -3,7 +3,7 @@
 """
 R422 - classificatore ensemble Timeline, deploy sperimentale.
 Calcola le feature R409.11 in modo identico, addestra due Ridge congelati
-sui 40 riferimenti benchmark_mattia_40.csv e media le predizioni 50/50.
+sul dataset neutrale BENCHMARK_RIFERIMENTI.csv e media le predizioni 50/50.
 NON calcola il V.S. originale. Il punteggio è un ordinamento sperimentale.
 Uso:
  py R422_CLASSIFICATORE_ENSEMBLE.py "Estrazionales lotto.txt" --ruota BA --data 02/01/2027 --dim 7
@@ -110,7 +110,7 @@ def fit_predict(train_x,train_y,test_x,feats,alpha):
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("archivio")
-    ap.add_argument("--benchmark",default="benchmark_mattia_40.csv")
+    ap.add_argument("--benchmark",default="BENCHMARK_RIFERIMENTI.csv")
     ap.add_argument("--ruota",required=True)
     ap.add_argument("--data",required=True)
     ap.add_argument("--dim",type=int,choices=(6,7),default=7)
@@ -122,7 +122,6 @@ def main():
     if not bench.is_file():raise FileNotFoundError("Benchmark non trovato: "+str(bench))
     dati,sha=timeline_r.carica(a.archivio)
     refs=read_csv(bench)
-    if len(refs)!=40:raise ValueError(f"Attesi 40 riferimenti Mattia, trovati {len(refs)}")
     grouped=defaultdict(list)
     for r in refs:grouped[(timeline_r.ruota(r["ruota"]),timeline_r.data_iso(r["data"]))].append(r)
     train_x=[];train_y=[]
@@ -130,12 +129,12 @@ def main():
         ts=[timeline_r.terna(r["terna"]) for r in group]
         fx=feature_rows(dati,w,d,ts)
         for f,r in zip(fx,group):
-            f["VS_MATTIA"]=r["vs_mattia"]
-            train_x.append(f);train_y.append(float(r["vs_mattia"]))
+            f["VS_TARGET"]=r["vs_riferimento"]
+            train_x.append(f);train_y.append(float(r["vs_riferimento"]))
     # Target rank normalizzato entro ciascun gruppo, come R410.
     target=[None]*len(train_x); offset=0
     for (w,d),group in sorted(grouped.items()):
-        vals=[float(r["vs_mattia"]) for r in group]; rr=ranks(vals); den=max(1,len(vals)-1)
+        vals=[float(r["vs_riferimento"]) for r in group]; rr=ranks(vals); den=max(1,len(vals)-1)
         for j,v in enumerate(rr):target[offset+j]=(v-1.0)/den
         offset+=len(group)
     wheel=timeline_r.ruota(a.ruota); date=timeline_r.data_iso(a.data)
@@ -169,8 +168,8 @@ def main():
       "feature_modello_2":M2,"alpha_modello_2":ALPHA2,
       "aggregazione":"media aritmetica 50/50 delle due predizioni Ridge",
       "output":str(output),"R408_modificato":False,
-      "avvertenze":["Riaddestramento sui 40 riferimenti Mattia: coefficienti diversi dal test R410 addestrato su 30 casi.",
-      "L'80% osservato in R414 sul gruppo NA 19/12/2026 NON è una prestazione garantita del modello deploy.",
+      "avvertenze":["Addestramento sul dataset neutrale indicato nel campo benchmark; coefficienti ricalcolati sul campione disponibile.",
+      "Le prestazioni osservate nei test precedenti non sono una garanzia sul modello riaddestrato.",
       "ORDINE_ENSEMBLE è una stima sperimentale di ordinamento, non V.S. originale.",
       "Feature calcolate con le stesse routine R409.11: base DIM7, blocchi7 e E18_SELF_2."] }
     rp=output.with_suffix(".json");rp.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
