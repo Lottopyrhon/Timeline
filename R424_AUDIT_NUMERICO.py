@@ -56,7 +56,11 @@ def main():
             )
     with src.open("r", encoding="utf-8-sig", newline="") as f:
         sample = f.read(8192)
-    delim = ";" if sample.count(";") >= sample.count(",") else ","
+    # Rileva anche i file TXT esportati con colonne separate da TAB.
+    counts = {"\\t": sample.count("\\t"), ";": sample.count(";"), ",": sample.count(",")}
+    delim = max(counts, key=counts.get)
+    if counts[delim] == 0:
+        raise ValueError("Separatore CSV/TXT non riconosciuto: attesi TAB, ; oppure ,")
     with src.open("r", encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f, delimiter=delim))
     required = ["terna", C1, C2, CE, CR]
