@@ -65,14 +65,21 @@ def main():
     if not src.is_file():
         raise FileNotFoundError("Manca " + str(src) + ". Mettere R417_FEATURE_TERNE.csv nella cartella dello script.")
     rows = read_csv(src)
-    required = {"terna", "VS_ASU", "rango_ASU", "rango_ensemble",
-                "rango_senza_S", "rango_senza_T2"}
+    required = {"terna", "VS_ASU", "rango_ASU", "rango_ensemble"}
+    optional = {"rango_senza_S", "rango_senza_T2"}
     if not rows or not required.issubset(rows[0]):
-        raise ValueError("Colonne mancanti. Richieste: " + ", ".join(sorted(required)))
+        raise ValueError("Colonne obbligatorie mancanti. Richieste: " + ", ".join(sorted(required)))
+    available_optional = optional.intersection(rows[0].keys())
+    if len(available_optional) < len(optional):
+        missing = sorted(optional - available_optional)
+        print("NOTA: colonne opzionali assenti:", ", ".join(missing))
+        print("R418 calcolera' comunque l'impatto e il leave-one-out dell'ensemble.")
     if len(rows) != 10:
         print("ATTENZIONE: il file contiene", len(rows), "terne; l'analisi non assume più n=10.")
     for r in rows:
         for k in required - {"terna"}:
+            r[k] = float(r[k])
+        for k in available_optional:
             r[k] = float(r[k])
 
     # Confronto pairwise completo: ogni errore coinvolge due terne.
@@ -105,8 +112,8 @@ def main():
     loo = []
     for i, r in enumerate(rows):
         m_ens = pair_metrics(rows, "rango_ensemble", excluded=i)
-        m_s = pair_metrics(rows, "rango_senza_S", excluded=i)
-        m_t2 = pair_metrics(rows, "rango_senza_T2", excluded=i)
+        m_s = pair_metrics(rows, "rango_senza_S", excluded=i) if "rango_senza_S" in available_optional else None
+        m_t2 = pair_metrics(rows, "rango_senza_T2", excluded=i) if "rango_senza_T2" in available_optional else None
         base = full["accuratezza"]
         delta = (m_ens["accuratezza"] - base) if base is not None and m_ens["accuratezza"] is not None else None
         loo.append({
@@ -116,8 +123,8 @@ def main():
             "ensemble_decise": m_ens["decise"],
             "ensemble_accuratezza": m_ens["accuratezza"],
             "delta_vs_45_coppie": delta,
-            "senza_S_accuratezza": m_s["accuratezza"],
-            "senza_T2_accuratezza": m_t2["accuratezza"]
+            "senza_S_accuratezza": m_s["accuratezza"] if m_s else None,
+            "senza_T2_accuratezza": m_t2["accuratezza"] if m_t2 else None
         })
 
     # Ordine per numero di errori incidenti, poi residuo assoluto.
@@ -137,7 +144,8 @@ def main():
         "controllo_doppio_conteggio": "La somma degli errori incidenti dovrebbe essere 2 volte gli errori pairwise, perché ogni confronto errato coinvolge due terne.",
         "terna_con_piu_errori_incidenti": impact[0]["terna"] if impact else None,
         "migliore_esclusione_loo": loo[0] if loo else None,
-        "avvertenza": "Leave-one-terne-out è una misura descrittiva di influenza sul medesimo test R410, non validazione indipendente. L'accuratezza sui sottoinsiemi usa un denominatore diverso; non interpretare il delta come miglioramento generalizzabile.",
+        "modelli_individuali_disponibili": sorted(available_optional),
+        "avvertenza": "Leave-one-terne-out è una misura descrittiva di influenza sul medesimo test R410, non validazione indipendente. L'accuratezza sui sottoinsiemi usa un denominatore diverso; non interpretare il delta come miglioramento generalizzabile. I campi dei modelli individuali restano null se i relativi ranghi non sono presenti nel CSV di ingresso.",
         "output": ["R418_IMPATTO_TERNE.csv", "R418_LEAVE_ONE_OUT.csv"]
     }
     for filename, data in [("R418_IMPATTO_TERNE.csv", impact), ("R418_LEAVE_ONE_OUT.csv", loo)]:
