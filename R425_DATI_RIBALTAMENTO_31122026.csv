@@ -1,0 +1,11 @@
+data;ruota;terna;vs_ruota;vs_tutte;preferenza;fonte;nota
+2026-12-31;MI;67-74-81;;28315;1;Assiomi7;Assiomi8 riporta 28321 per la stessa riga: discrepanza di 6 da verificare
+2026-12-31;TO;03-18-55;;33739;3;Assiomi7+Assiomi8;Preferenza 3 in Assiomi8
+2026-12-31;RO;;;;;Assiomi7;V.S. tutte 35108; preferenza non indicata
+2026-12-31;BA;18-44-48;;35568;2;Assiomi7+Assiomi8;Preferenza 2 in Assiomi8
+2026-12-31;FI;16-47-89;;38796;4;Assiomi7+Assiomi8;Preferenza 4 in Assiomi8
+2026-12-31;VE;;; ; ;Assiomi7;V.S. tutte 44555
+2026-12-31;PA;;; ; ;Assiomi7;V.S. tutte 44308
+2026-12-31;NA;;; ; ;Assiomi7;V.S. tutte 50609
+2026-12-31;GE;;; ; ;Assiomi7;V.S. tutte 68622
+2026-12-31;CA;;; ; ;Assiomi7;V.S. tutte 105218
