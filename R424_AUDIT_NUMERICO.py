@@ -25,6 +25,13 @@ def parse_standard(value):
         x = float(s.replace(",", "."))
         return x if math.isfinite(x) else None
     except ValueError:
+        # Alcune esportazioni hanno trasformato un decimale in gruppi
+        # separati da punti: 1.034.921... -> 1.034921...
+        sign = -1.0 if s.startswith("-") else 1.0
+        digits = "".join(ch for ch in s if ch.isdigit())
+        if len(digits) >= 5 and all(ch.isdigit() or ch == "." for ch in s.lstrip("-")):
+            x = sign * float(digits[0] + "." + digits[1:])
+            return x if math.isfinite(x) and abs(x) <= 10 else None
         return None
 
 def main():
