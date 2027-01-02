@@ -52,7 +52,7 @@ CANDIDATES = {
     "SEI_SENZA_S_base_6_alpha1": ([x for x in FEATURES if x != "S_base_6"], 1.0),
     "SEI_SENZA_T_blocchi7_2_alpha10": ([x for x in FEATURES if x != "T_blocchi7_2"], 10.0),
 }
-TEST_GROUP = ("NA", "19/12/2026")
+TEST_GROUP = ("NA", "2026-12-19")
 
 def num(row, key):
     try:
