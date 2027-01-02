@@ -38,6 +38,7 @@ class R422Window:
         ttk.Label(top, text="Dimensione").grid(row=3, column=0, sticky="w", pady=8)
         ttk.Radiobutton(top, text="DIM 6", variable=self.dim, value="6").grid(row=3, column=1, sticky="w", padx=6)
         ttk.Radiobutton(top, text="DIM 7", variable=self.dim, value="7").grid(row=3, column=1, sticky="w", padx=90)
+        ttk.Label(top, text="Ordine crescente del punteggio Ensemble: posizione 1 = punteggio previsto più basso. Non è ordinamento per contrazione né V.S. originale.", foreground="#245b42", wraplength=760).grid(row=4, column=0, columnspan=3, sticky="w", pady=(8, 2))
         top.columnconfigure(1, weight=1)
 
         actions = ttk.Frame(self.root, padding=(12, 0, 12, 8))
