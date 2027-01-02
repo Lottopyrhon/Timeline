@@ -41,8 +41,8 @@ def pair_stats(rows, value_key, preference_key="preferenza"):
         else:
             discordant += 1
             details.append({
-                "ruota_preferita": a["ruota"] if pref < 0 else b["ruota"],
-                "ruota_con_vs_minore": a["ruota"] if val < 0 else b["ruota"],
+                "ruota_preferita": a["ruota"] if pref > 0 else b["ruota"],
+                "ruota_con_vs_minore": a["ruota"] if val > 0 else b["ruota"],
                 "preferenze": [a["ruota"],a["preferenza"],b["ruota"],b["preferenza"]],
                 "vs": [a["ruota"],a[value_key],b["ruota"],b[value_key]]
             })
