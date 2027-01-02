@@ -1,0 +1,924 @@
+============================================================================
+R409.18 - PREPARAZIONE AUTOMATICA
+============================================================================
+[OK] presente: timeline_r.py
+[OK] presente: eventi.py
+[OK] presente: R409_MASTER.py
+[OK] presente: R409_11_FEATURE_MATTIA.py
+[OK] presente: R409_12_ANALISI_MATTIA.py
+[OK] presente: R409_13_LOOCV_MATTIA.py
+[OK] presente: R409_14_PAIRWISE_MATTIA.py
+[OK] presente: R409_16_ABLATION_STABILITY.py
+[OK] presente: R409_17_ROBUSTEZZA_MATTIA.py
+[OK] presente: benchmark_mattia_40.csv
+Archivio: C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\Estrazionales lotto.txt
+Benchmark: C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\benchmark_mattia_40.csv
+Dimensione archivio: 6669714 byte
+Dimensione benchmark: 3553 byte
+
+============================================================================
+FASE 1/4 - MASTER: FEATURE, CORRELAZIONI, LOOCV E PAIRWISE
+============================================================================
+
+>>> C:\Users\PRODESC\AppData\Local\Programs\Python\Python312\python.exe "C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_MASTER.py" "C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\Estrazionales lotto.txt" "C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\benchmark_mattia_40.csv" --output "C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_MASTER_STUDIO.csv"
+
+>>> C:\Users\PRODESC\AppData\Local\Programs\Python\Python312\python.exe C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_11_FEATURE_MATTIA.py C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\Estrazionales lotto.txt C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\benchmark_mattia_40.csv --output C:\Users\PRODESC\AppData\Local\Temp\r409_master_9u4q0x9v\features.csv
+{
+  "motore": "R409_11_FEATURE_MATTIA",
+  "casi": 40,
+  "archivio_sha256": "d28c0e325fbeaa8bdecdb6d02562579cb6329cc85901b6994625daf415072898",
+  "output": "C:\\Users\\PRODESC\\AppData\\Local\\Temp\\r409_master_9u4q0x9v\\features.csv",
+  "nota": "Feature ricalcolate con le stesse funzioni R409.4; VS_MATTIA resta distinto da VS_ASU.",
+  "R408_modificato": false
+}
+Creato: C:\Users\PRODESC\AppData\Local\Temp\r409_master_9u4q0x9v\features.csv
+
+>>> C:\Users\PRODESC\AppData\Local\Programs\Python\Python312\python.exe C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_12_ANALISI_MATTIA.py C:\Users\PRODESC\AppData\Local\Temp\r409_master_9u4q0x9v\features.csv --output C:\Users\PRODESC\AppData\Local\Temp\r409_master_9u4q0x9v\analysis.csv
+{
+  "motore": "R409_12_ANALISI_MATTIA",
+  "casi": 40,
+  "gruppi": 4,
+  "feature_analizzate": [
+    "PESO_RUOTA",
+    "T_base_6",
+    "T_blocchi7_2",
+    "S_base_6",
+    "T_blocchi7_3",
+    "E18_SELF_2"
+  ],
+  "output": "C:\\Users\\PRODESC\\AppData\\Local\\Temp\\r409_master_9u4q0x9v\\analysis.csv",
+  "nota": "Spearman per ciascun gruppo, totale grezzo e totale centrato per gruppo. Analisi esplorativa, non formula V.S."
+}
+
+RISULTATI (Spearman):
+GRUPPO                 BA 2026-12-22      PESO_RUOTA       n=10 rho=+0.0667
+GRUPPO                 BA 2026-12-22      T_base_6         n=10 rho=-0.0753
+GRUPPO                 BA 2026-12-22      T_blocchi7_2     n=10 rho=-0.2651
+GRUPPO                 BA 2026-12-22      S_base_6         n=10 rho=-0.1482
+GRUPPO                 BA 2026-12-22      T_blocchi7_3     n=10 rho=+0.0183
+GRUPPO                 BA 2026-12-22      E18_SELF_2       n=10 rho=+0.2040
+GRUPPO                 NA 2026-12-19      PESO_RUOTA       n=10 rho=-0.4061
+GRUPPO                 NA 2026-12-19      T_base_6         n=10 rho=+0.3323
+GRUPPO                 NA 2026-12-19      T_blocchi7_2     n=10 rho=+0.0840
+GRUPPO                 NA 2026-12-19      S_base_6         n=10 rho=+0.4266
+GRUPPO                 NA 2026-12-19      T_blocchi7_3     n=10 rho=+0.3519
+GRUPPO                 NA 2026-12-19      E18_SELF_2       n=10 rho=-0.5339
+GRUPPO                 PA 2026-12-10      PESO_RUOTA       n=10 rho=-0.2121
+GRUPPO                 PA 2026-12-10      T_base_6         n=10 rho=+0.2091
+GRUPPO                 PA 2026-12-10      T_blocchi7_2     n=10 rho=+0.3425
+GRUPPO                 PA 2026-12-10      S_base_6         n=10 rho=+0.1056
+GRUPPO                 PA 2026-12-10      T_blocchi7_3     n=10 rho=+0.2518
+GRUPPO                 PA 2026-12-10      E18_SELF_2       n=10 rho=-0.1631
+GRUPPO                 PA 2026-12-17      PESO_RUOTA       n=10 rho=-0.6079
+GRUPPO                 PA 2026-12-17      T_base_6         n=10 rho=+0.5016
+GRUPPO                 PA 2026-12-17      T_blocchi7_2     n=10 rho=+0.5539
+GRUPPO                 PA 2026-12-17      S_base_6         n=10 rho=+0.4163
+GRUPPO                 PA 2026-12-17      T_blocchi7_3     n=10 rho=+0.5662
+GRUPPO                 PA 2026-12-17      E18_SELF_2       n=10 rho=+0.2455
+TOTALE_GREZZO          TUTTI              PESO_RUOTA       n=40 rho=+0.0204
+CENTRATO_PER_GRUPPO    TUTTI              PESO_RUOTA       n=40 rho=-0.3296
+TOTALE_GREZZO          TUTTI              T_base_6         n=40 rho=-0.0426
+CENTRATO_PER_GRUPPO    TUTTI              T_base_6         n=40 rho=+0.2479
+TOTALE_GREZZO          TUTTI              T_blocchi7_2     n=40 rho=-0.1412
+CENTRATO_PER_GRUPPO    TUTTI              T_blocchi7_2     n=40 rho=+0.1766
+TOTALE_GREZZO          TUTTI              S_base_6         n=40 rho=-0.0646
+CENTRATO_PER_GRUPPO    TUTTI              S_base_6         n=40 rho=+0.2405
+TOTALE_GREZZO          TUTTI              T_blocchi7_3     n=40 rho=-0.0396
+CENTRATO_PER_GRUPPO    TUTTI              T_blocchi7_3     n=40 rho=+0.3078
+TOTALE_GREZZO          TUTTI              E18_SELF_2       n=40 rho=-0.1653
+CENTRATO_PER_GRUPPO    TUTTI              E18_SELF_2       n=40 rho=-0.0599
+
+>>> C:\Users\PRODESC\AppData\Local\Programs\Python\Python312\python.exe C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_13_LOOCV_MATTIA.py C:\Users\PRODESC\AppData\Local\Temp\r409_master_9u4q0x9v\features.csv --output C:\Users\PRODESC\AppData\Local\Temp\r409_master_9u4q0x9v\loocv.csv
+{
+  "motore": "R409_13_LOOCV_MATTIA",
+  "casi": 40,
+  "gruppi": 4,
+  "modelli": [
+    "PESO_SOLO",
+    "TRIADE_TEMPO_SPAZIO",
+    "SEI_FEATURE"
+  ],
+  "alpha": [
+    1.0,
+    10.0,
+    100.0
+  ],
+  "output": "C:\\Users\\PRODESC\\AppData\\Local\\Temp\\r409_master_9u4q0x9v\\loocv.csv",
+  "nota": "LOOCV: ogni previsione è prodotta senza usare il caso test; standardizzazione e fit solo sul training. rho e accuratezza coppie misurano ordinamento, non ricostruzione del V.S. originale."
+}
+
+RISULTATI ORDINATI PER GRUPPO E MODELLO
+BA 2026-12-22      PESO_SOLO              a=  1.0 rho=+0.588 MAE-rank=2.400 coppie=0.178 (45)
+BA 2026-12-22      PESO_SOLO              a= 10.0 rho=+0.588 MAE-rank=2.400 coppie=0.178 (45)
+BA 2026-12-22      PESO_SOLO              a=100.0 rho=+0.588 MAE-rank=2.400 coppie=0.178 (45)
+BA 2026-12-22      TRIADE_TEMPO_SPAZIO    a=  1.0 rho=-0.406 MAE-rank=4.400 coppie=0.489 (45)
+BA 2026-12-22      TRIADE_TEMPO_SPAZIO    a= 10.0 rho=+0.394 MAE-rank=2.600 coppie=0.222 (45)
+BA 2026-12-22      TRIADE_TEMPO_SPAZIO    a=100.0 rho=+0.261 MAE-rank=3.000 coppie=0.222 (45)
+BA 2026-12-22      SEI_FEATURE            a=  1.0 rho=+0.576 MAE-rank=2.400 coppie=0.222 (45)
+BA 2026-12-22      SEI_FEATURE            a= 10.0 rho=+0.515 MAE-rank=2.400 coppie=0.178 (45)
+BA 2026-12-22      SEI_FEATURE            a=100.0 rho=+0.721 MAE-rank=1.600 coppie=0.222 (45)
+NA 2026-12-19      PESO_SOLO              a=  1.0 rho=-0.042 MAE-rank=3.400 coppie=0.600 (45)
+NA 2026-12-19      PESO_SOLO              a= 10.0 rho=-0.042 MAE-rank=3.400 coppie=0.600 (45)
+NA 2026-12-19      PESO_SOLO              a=100.0 rho=-0.042 MAE-rank=3.400 coppie=0.600 (45)
+NA 2026-12-19      TRIADE_TEMPO_SPAZIO    a=  1.0 rho=+0.261 MAE-rank=2.400 coppie=0.556 (45)
+NA 2026-12-19      TRIADE_TEMPO_SPAZIO    a= 10.0 rho=-0.164 MAE-rank=3.600 coppie=0.622 (45)
+NA 2026-12-19      TRIADE_TEMPO_SPAZIO    a=100.0 rho=-0.164 MAE-rank=3.600 coppie=0.622 (45)
+NA 2026-12-19      SEI_FEATURE            a=  1.0 rho=-0.455 MAE-rank=4.200 coppie=0.489 (45)
+NA 2026-12-19      SEI_FEATURE            a= 10.0 rho=+0.261 MAE-rank=2.800 coppie=0.600 (45)
+NA 2026-12-19      SEI_FEATURE            a=100.0 rho=+0.079 MAE-rank=3.400 coppie=0.600 (45)
+PA 2026-12-10      PESO_SOLO              a=  1.0 rho=-0.612 MAE-rank=4.600 coppie=0.378 (45)
+PA 2026-12-10      PESO_SOLO              a= 10.0 rho=-0.612 MAE-rank=4.600 coppie=0.378 (45)
+PA 2026-12-10      PESO_SOLO              a=100.0 rho=-0.612 MAE-rank=4.600 coppie=0.378 (45)
+PA 2026-12-10      TRIADE_TEMPO_SPAZIO    a=  1.0 rho=-0.371 MAE-rank=3.800 coppie=0.432 (44)
+PA 2026-12-10      TRIADE_TEMPO_SPAZIO    a= 10.0 rho=-0.073 MAE-rank=3.000 coppie=0.318 (44)
+PA 2026-12-10      TRIADE_TEMPO_SPAZIO    a=100.0 rho=-0.073 MAE-rank=3.200 coppie=0.295 (44)
+PA 2026-12-10      SEI_FEATURE            a=  1.0 rho=+0.030 MAE-rank=3.400 coppie=0.356 (45)
+PA 2026-12-10      SEI_FEATURE            a= 10.0 rho=+0.345 MAE-rank=2.400 coppie=0.311 (45)
+PA 2026-12-10      SEI_FEATURE            a=100.0 rho=+0.200 MAE-rank=3.000 coppie=0.378 (45)
+PA 2026-12-17      PESO_SOLO              a=  1.0 rho=+0.321 MAE-rank=2.800 coppie=0.689 (45)
+PA 2026-12-17      PESO_SOLO              a= 10.0 rho=+0.321 MAE-rank=2.800 coppie=0.689 (45)
+PA 2026-12-17      PESO_SOLO              a=100.0 rho=+0.321 MAE-rank=2.800 coppie=0.689 (45)
+PA 2026-12-17      TRIADE_TEMPO_SPAZIO    a=  1.0 rho=-0.358 MAE-rank=4.200 coppie=0.644 (45)
+PA 2026-12-17      TRIADE_TEMPO_SPAZIO    a= 10.0 rho=-0.309 MAE-rank=4.000 coppie=0.622 (45)
+PA 2026-12-17      TRIADE_TEMPO_SPAZIO    a=100.0 rho=-0.200 MAE-rank=3.800 coppie=0.644 (45)
+PA 2026-12-17      SEI_FEATURE            a=  1.0 rho=+0.103 MAE-rank=3.200 coppie=0.511 (45)
+PA 2026-12-17      SEI_FEATURE            a= 10.0 rho=-0.624 MAE-rank=4.400 coppie=0.600 (45)
+PA 2026-12-17      SEI_FEATURE            a=100.0 rho=-0.079 MAE-rank=3.800 coppie=0.644 (45)
+
+>>> C:\Users\PRODESC\AppData\Local\Programs\Python\Python312\python.exe C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_14_PAIRWISE_MATTIA.py C:\Users\PRODESC\AppData\Local\Temp\r409_master_9u4q0x9v\features.csv --output C:\Users\PRODESC\AppData\Local\Temp\r409_master_9u4q0x9v\pairwise.csv
+{
+  "motore": "R409_14_PAIRWISE_MATTIA",
+  "casi": 40,
+  "gruppi": 4,
+  "modelli": [
+    "PESO_SOLO",
+    "TRIADE_TEMPO_SPAZIO",
+    "SEI_FEATURE"
+  ],
+  "alpha": [
+    1.0,
+    10.0,
+    100.0
+  ],
+  "output": "C:\\Users\\PRODESC\\AppData\\Local\\Temp\\r409_master_9u4q0x9v\\pairwise.csv",
+  "nota": "Ogni coppia è confrontata con un solo modello addestrato sugli altri casi; le due terne confrontate sono escluse dal training. Accuratezza pairwise e Borda misurano ordinamento, non ricostruzione del V.S. originale."
+}
+
+RISULTATI
+BA 2026-12-22      PESO_SOLO              a=  1.0 pair=0.200 rhoB=-0.794 MAE-rank=4.800 coppie=45/45
+BA 2026-12-22      PESO_SOLO              a= 10.0 pair=0.200 rhoB=-0.794 MAE-rank=4.800 coppie=45/45
+BA 2026-12-22      PESO_SOLO              a=100.0 pair=0.200 rhoB=-0.794 MAE-rank=4.800 coppie=45/45
+BA 2026-12-22      TRIADE_TEMPO_SPAZIO    a=  1.0 pair=0.523 rhoB=+0.061 MAE-rank=3.300 coppie=44/45
+BA 2026-12-22      TRIADE_TEMPO_SPAZIO    a= 10.0 pair=0.341 rhoB=-0.495 MAE-rank=4.400 coppie=44/45
+BA 2026-12-22      TRIADE_TEMPO_SPAZIO    a=100.0 pair=0.273 rhoB=-0.601 MAE-rank=4.700 coppie=44/45
+BA 2026-12-22      SEI_FEATURE            a=  1.0 pair=0.267 rhoB=-0.588 MAE-rank=4.600 coppie=45/45
+BA 2026-12-22      SEI_FEATURE            a= 10.0 pair=0.289 rhoB=-0.640 MAE-rank=4.800 coppie=45/45
+BA 2026-12-22      SEI_FEATURE            a=100.0 pair=0.333 rhoB=-0.598 MAE-rank=4.700 coppie=45/45
+NA 2026-12-19      PESO_SOLO              a=  1.0 pair=0.644 rhoB=+0.372 MAE-rank=2.200 coppie=45/45
+NA 2026-12-19      PESO_SOLO              a= 10.0 pair=0.644 rhoB=+0.372 MAE-rank=2.200 coppie=45/45
+NA 2026-12-19      PESO_SOLO              a=100.0 pair=0.644 rhoB=+0.372 MAE-rank=2.200 coppie=45/45
+NA 2026-12-19      TRIADE_TEMPO_SPAZIO    a=  1.0 pair=0.651 rhoB=+0.287 MAE-rank=2.800 coppie=43/45
+NA 2026-12-19      TRIADE_TEMPO_SPAZIO    a= 10.0 pair=0.651 rhoB=+0.366 MAE-rank=2.800 coppie=43/45
+NA 2026-12-19      TRIADE_TEMPO_SPAZIO    a=100.0 pair=0.651 rhoB=+0.366 MAE-rank=2.800 coppie=43/45
+NA 2026-12-19      SEI_FEATURE            a=  1.0 pair=0.489 rhoB=+0.019 MAE-rank=3.400 coppie=45/45
+NA 2026-12-19      SEI_FEATURE            a= 10.0 pair=0.600 rhoB=+0.354 MAE-rank=2.700 coppie=45/45
+NA 2026-12-19      SEI_FEATURE            a=100.0 pair=0.667 rhoB=+0.399 MAE-rank=2.600 coppie=45/45
+PA 2026-12-10      PESO_SOLO              a=  1.0 pair=0.422 rhoB=-0.241 MAE-rank=3.900 coppie=45/45
+PA 2026-12-10      PESO_SOLO              a= 10.0 pair=0.422 rhoB=-0.241 MAE-rank=3.900 coppie=45/45
+PA 2026-12-10      PESO_SOLO              a=100.0 pair=0.422 rhoB=-0.241 MAE-rank=3.900 coppie=45/45
+PA 2026-12-10      TRIADE_TEMPO_SPAZIO    a=  1.0 pair=0.512 rhoB=+0.173 MAE-rank=3.100 coppie=41/45
+PA 2026-12-10      TRIADE_TEMPO_SPAZIO    a= 10.0 pair=0.366 rhoB=-0.289 MAE-rank=3.800 coppie=41/45
+PA 2026-12-10      TRIADE_TEMPO_SPAZIO    a=100.0 pair=0.366 rhoB=-0.289 MAE-rank=3.800 coppie=41/45
+PA 2026-12-10      SEI_FEATURE            a=  1.0 pair=0.333 rhoB=-0.480 MAE-rank=4.100 coppie=45/45
+PA 2026-12-10      SEI_FEATURE            a= 10.0 pair=0.356 rhoB=-0.482 MAE-rank=4.300 coppie=45/45
+PA 2026-12-10      SEI_FEATURE            a=100.0 pair=0.311 rhoB=-0.561 MAE-rank=4.500 coppie=45/45
+PA 2026-12-17      PESO_SOLO              a=  1.0 pair=0.727 rhoB=+0.608 MAE-rank=2.100 coppie=44/45
+PA 2026-12-17      PESO_SOLO              a= 10.0 pair=0.727 rhoB=+0.608 MAE-rank=2.100 coppie=44/45
+PA 2026-12-17      PESO_SOLO              a=100.0 pair=0.727 rhoB=+0.608 MAE-rank=2.100 coppie=44/45
+PA 2026-12-17      TRIADE_TEMPO_SPAZIO    a=  1.0 pair=0.667 rhoB=+0.430 MAE-rank=2.600 coppie=45/45
+PA 2026-12-17      TRIADE_TEMPO_SPAZIO    a= 10.0 pair=0.689 rhoB=+0.467 MAE-rank=2.400 coppie=45/45
+PA 2026-12-17      TRIADE_TEMPO_SPAZIO    a=100.0 pair=0.689 rhoB=+0.467 MAE-rank=2.400 coppie=45/45
+PA 2026-12-17      SEI_FEATURE            a=  1.0 pair=0.578 rhoB=+0.168 MAE-rank=3.200 coppie=45/45
+PA 2026-12-17      SEI_FEATURE            a= 10.0 pair=0.622 rhoB=+0.387 MAE-rank=2.600 coppie=45/45
+PA 2026-12-17      SEI_FEATURE            a=100.0 pair=0.711 rhoB=+0.564 MAE-rank=2.200 coppie=45/45
+
+R409 MASTER COMPLETATO
+{
+  "motore": "R409_MASTER",
+  "righe_terne": 40,
+  "colonne": 145,
+  "gruppi": 4,
+  "output_unico": "C:\\Users\\PRODESC\\Desktop\\PACCHETTO TIMELINE  SENZA VS\\TIMELINE_R408_COMPLETA\\R409_MASTER_STUDIO.csv",
+  "pipeline": [
+    "R409_11_FEATURE_MATTIA.py",
+    "R409_12_ANALISI_MATTIA.py",
+    "R409_13_LOOCV_MATTIA.py",
+    "R409_14_PAIRWISE_MATTIA.py"
+  ],
+  "intermedi": "temporanei, eliminati al termine",
+  "R408_modificato": false,
+  "nota": "Il CSV unisce feature, correlazioni, LOOCV e pairwise. Misura capacità di ordinamento sui riferimenti Mattia; non dimostra la formula V.S. originale."
+}
+CSV finale: C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_MASTER_STUDIO.csv
+
+============================================================================
+FASE 2/4 - ABLATION E TRASFERIMENTO TRA GRUPPI
+============================================================================
+
+>>> C:\Users\PRODESC\AppData\Local\Programs\Python\Python312\python.exe "C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_16_ABLATION_STABILITY.py" "C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_MASTER_STUDIO.csv" --output "C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_16_ABLATION_STABILITY.csv"
+{
+  "motore": "R409_16_ABLATION_STABILITY",
+  "casi": 40,
+  "gruppi": 4,
+  "modelli": [
+    "PESO_SOLO",
+    "TRIADE_TEMPO_SPAZIO",
+    "SEI_FEATURE",
+    "SEI_SENZA_PESO_RUOTA",
+    "SEI_SENZA_T_base_6",
+    "SEI_SENZA_T_blocchi7_2",
+    "SEI_SENZA_S_base_6",
+    "SEI_SENZA_T_blocchi7_3",
+    "SEI_SENZA_E18_SELF_2"
+  ],
+  "alpha": [
+    1.0,
+    10.0,
+    100.0
+  ],
+  "dettagli": 108,
+  "riepiloghi": 27,
+  "output": "C:\\Users\\PRODESC\\Desktop\\PACCHETTO TIMELINE  SENZA VS\\TIMELINE_R408_COMPLETA\\R409_16_ABLATION_STABILITY.csv",
+  "nota": "Ablation leave-one-feature-out su trasferimento leave-one-group-out; ordinamento, non formula V.S. originale."
+}
+
+MEDIE GLOBALI (accuratezza pooled; MAE rank media gruppi)
+SEI_SENZA_S_base_6        alpha=  1.0 pair=0.667 MAE-rank=2.800 coppie=180
+SEI_SENZA_T_blocchi7_2    alpha= 10.0 pair=0.667 MAE-rank=2.600 coppie=180
+SEI_SENZA_T_base_6        alpha= 10.0 pair=0.661 MAE-rank=2.400 coppie=180
+SEI_FEATURE               alpha=  1.0 pair=0.656 MAE-rank=2.450 coppie=180
+SEI_SENZA_PESO_RUOTA      alpha= 10.0 pair=0.656 MAE-rank=2.500 coppie=180
+SEI_SENZA_S_base_6        alpha= 10.0 pair=0.650 MAE-rank=2.550 coppie=180
+SEI_SENZA_T_base_6        alpha=  1.0 pair=0.650 MAE-rank=2.550 coppie=180
+SEI_SENZA_T_blocchi7_2    alpha=  1.0 pair=0.650 MAE-rank=2.750 coppie=180
+SEI_FEATURE               alpha= 10.0 pair=0.644 MAE-rank=2.400 coppie=180
+SEI_SENZA_T_blocchi7_3    alpha= 10.0 pair=0.644 MAE-rank=2.400 coppie=180
+SEI_SENZA_T_blocchi7_3    alpha=  1.0 pair=0.633 MAE-rank=2.500 coppie=180
+SEI_SENZA_T_base_6        alpha=100.0 pair=0.628 MAE-rank=2.650 coppie=180
+SEI_SENZA_T_blocchi7_2    alpha=100.0 pair=0.628 MAE-rank=3.000 coppie=180
+SEI_FEATURE               alpha=100.0 pair=0.622 MAE-rank=2.800 coppie=180
+SEI_SENZA_S_base_6        alpha=100.0 pair=0.622 MAE-rank=2.700 coppie=180
+SEI_SENZA_PESO_RUOTA      alpha=  1.0 pair=0.617 MAE-rank=2.700 coppie=180
+SEI_SENZA_PESO_RUOTA      alpha=100.0 pair=0.617 MAE-rank=2.100 coppie=180
+TRIADE_TEMPO_SPAZIO       alpha=100.0 pair=0.607 MAE-rank=2.550 coppie=173
+PESO_SOLO                 alpha=  1.0 pair=0.603 MAE-rank=2.325 coppie=179
+PESO_SOLO                 alpha= 10.0 pair=0.603 MAE-rank=2.325 coppie=179
+PESO_SOLO                 alpha=100.0 pair=0.603 MAE-rank=2.325 coppie=179
+TRIADE_TEMPO_SPAZIO       alpha= 10.0 pair=0.601 MAE-rank=2.150 coppie=173
+SEI_SENZA_E18_SELF_2      alpha=100.0 pair=0.600 MAE-rank=2.000 coppie=180
+SEI_SENZA_T_blocchi7_3    alpha=100.0 pair=0.600 MAE-rank=2.450 coppie=180
+SEI_SENZA_E18_SELF_2      alpha= 10.0 pair=0.578 MAE-rank=2.650 coppie=180
+TRIADE_TEMPO_SPAZIO       alpha=  1.0 pair=0.572 MAE-rank=2.300 coppie=173
+SEI_SENZA_E18_SELF_2      alpha=  1.0 pair=0.572 MAE-rank=2.000 coppie=180
+
+DETTAGLIO PER GRUPPO
+BA 2026-12-22      PESO_SOLO                 a=  1.0 pair=0.489 MAE-rank=2.600 coppie=45
+BA 2026-12-22      PESO_SOLO                 a= 10.0 pair=0.489 MAE-rank=2.600 coppie=45
+BA 2026-12-22      PESO_SOLO                 a=100.0 pair=0.489 MAE-rank=2.600 coppie=45
+BA 2026-12-22      TRIADE_TEMPO_SPAZIO       a=  1.0 pair=0.545 MAE-rank=2.700 coppie=44
+BA 2026-12-22      TRIADE_TEMPO_SPAZIO       a= 10.0 pair=0.500 MAE-rank=2.300 coppie=44
+BA 2026-12-22      TRIADE_TEMPO_SPAZIO       a=100.0 pair=0.500 MAE-rank=2.300 coppie=44
+BA 2026-12-22      SEI_FEATURE               a=  1.0 pair=0.578 MAE-rank=3.600 coppie=45
+BA 2026-12-22      SEI_FEATURE               a= 10.0 pair=0.533 MAE-rank=2.800 coppie=45
+BA 2026-12-22      SEI_FEATURE               a=100.0 pair=0.511 MAE-rank=2.600 coppie=45
+BA 2026-12-22      SEI_SENZA_PESO_RUOTA      a=  1.0 pair=0.556 MAE-rank=3.000 coppie=45
+BA 2026-12-22      SEI_SENZA_PESO_RUOTA      a= 10.0 pair=0.533 MAE-rank=3.000 coppie=45
+BA 2026-12-22      SEI_SENZA_PESO_RUOTA      a=100.0 pair=0.467 MAE-rank=1.800 coppie=45
+BA 2026-12-22      SEI_SENZA_T_base_6        a=  1.0 pair=0.556 MAE-rank=3.600 coppie=45
+BA 2026-12-22      SEI_SENZA_T_base_6        a= 10.0 pair=0.533 MAE-rank=2.800 coppie=45
+BA 2026-12-22      SEI_SENZA_T_base_6        a=100.0 pair=0.511 MAE-rank=2.600 coppie=45
+BA 2026-12-22      SEI_SENZA_T_blocchi7_2    a=  1.0 pair=0.556 MAE-rank=3.400 coppie=45
+BA 2026-12-22      SEI_SENZA_T_blocchi7_2    a= 10.0 pair=0.511 MAE-rank=3.400 coppie=45
+BA 2026-12-22      SEI_SENZA_T_blocchi7_2    a=100.0 pair=0.511 MAE-rank=3.200 coppie=45
+BA 2026-12-22      SEI_SENZA_S_base_6        a=  1.0 pair=0.556 MAE-rank=4.400 coppie=45
+BA 2026-12-22      SEI_SENZA_S_base_6        a= 10.0 pair=0.533 MAE-rank=2.800 coppie=45
+BA 2026-12-22      SEI_SENZA_S_base_6        a=100.0 pair=0.489 MAE-rank=2.800 coppie=45
+BA 2026-12-22      SEI_SENZA_T_blocchi7_3    a=  1.0 pair=0.556 MAE-rank=3.600 coppie=45
+BA 2026-12-22      SEI_SENZA_T_blocchi7_3    a= 10.0 pair=0.489 MAE-rank=2.800 coppie=45
+BA 2026-12-22      SEI_SENZA_T_blocchi7_3    a=100.0 pair=0.444 MAE-rank=1.400 coppie=45
+BA 2026-12-22      SEI_SENZA_E18_SELF_2      a=  1.0 pair=0.600 MAE-rank=3.400 coppie=45
+BA 2026-12-22      SEI_SENZA_E18_SELF_2      a= 10.0 pair=0.489 MAE-rank=2.400 coppie=45
+BA 2026-12-22      SEI_SENZA_E18_SELF_2      a=100.0 pair=0.511 MAE-rank=2.200 coppie=45
+NA 2026-12-19      PESO_SOLO                 a=  1.0 pair=0.667 MAE-rank=3.000 coppie=45
+NA 2026-12-19      PESO_SOLO                 a= 10.0 pair=0.667 MAE-rank=3.000 coppie=45
+NA 2026-12-19      PESO_SOLO                 a=100.0 pair=0.667 MAE-rank=3.000 coppie=45
+NA 2026-12-19      TRIADE_TEMPO_SPAZIO       a=  1.0 pair=0.419 MAE-rank=2.000 coppie=43
+NA 2026-12-19      TRIADE_TEMPO_SPAZIO       a= 10.0 pair=0.558 MAE-rank=3.000 coppie=43
+NA 2026-12-19      TRIADE_TEMPO_SPAZIO       a=100.0 pair=0.651 MAE-rank=2.800 coppie=43
+NA 2026-12-19      SEI_FEATURE               a=  1.0 pair=0.622 MAE-rank=2.400 coppie=45
+NA 2026-12-19      SEI_FEATURE               a= 10.0 pair=0.711 MAE-rank=2.200 coppie=45
+NA 2026-12-19      SEI_FEATURE               a=100.0 pair=0.667 MAE-rank=2.800 coppie=45
+NA 2026-12-19      SEI_SENZA_PESO_RUOTA      a=  1.0 pair=0.578 MAE-rank=3.800 coppie=45
+NA 2026-12-19      SEI_SENZA_PESO_RUOTA      a= 10.0 pair=0.756 MAE-rank=2.800 coppie=45
+NA 2026-12-19      SEI_SENZA_PESO_RUOTA      a=100.0 pair=0.711 MAE-rank=1.400 coppie=45
+NA 2026-12-19      SEI_SENZA_T_base_6        a=  1.0 pair=0.622 MAE-rank=2.800 coppie=45
+NA 2026-12-19      SEI_SENZA_T_base_6        a= 10.0 pair=0.733 MAE-rank=1.800 coppie=45
+NA 2026-12-19      SEI_SENZA_T_base_6        a=100.0 pair=0.667 MAE-rank=2.800 coppie=45
+NA 2026-12-19      SEI_SENZA_T_blocchi7_2    a=  1.0 pair=0.644 MAE-rank=2.800 coppie=45
+NA 2026-12-19      SEI_SENZA_T_blocchi7_2    a= 10.0 pair=0.733 MAE-rank=1.800 coppie=45
+NA 2026-12-19      SEI_SENZA_T_blocchi7_2    a=100.0 pair=0.689 MAE-rank=3.000 coppie=45
+NA 2026-12-19      SEI_SENZA_S_base_6        a=  1.0 pair=0.733 MAE-rank=2.000 coppie=45
+NA 2026-12-19      SEI_SENZA_S_base_6        a= 10.0 pair=0.733 MAE-rank=2.800 coppie=45
+NA 2026-12-19      SEI_SENZA_S_base_6        a=100.0 pair=0.667 MAE-rank=2.800 coppie=45
+NA 2026-12-19      SEI_SENZA_T_blocchi7_3    a=  1.0 pair=0.600 MAE-rank=3.400 coppie=45
+NA 2026-12-19      SEI_SENZA_T_blocchi7_3    a= 10.0 pair=0.711 MAE-rank=2.200 coppie=45
+NA 2026-12-19      SEI_SENZA_T_blocchi7_3    a=100.0 pair=0.644 MAE-rank=2.800 coppie=45
+NA 2026-12-19      SEI_SENZA_E18_SELF_2      a=  1.0 pair=0.467 MAE-rank=1.400 coppie=45
+NA 2026-12-19      SEI_SENZA_E18_SELF_2      a= 10.0 pair=0.600 MAE-rank=3.200 coppie=45
+NA 2026-12-19      SEI_SENZA_E18_SELF_2      a=100.0 pair=0.600 MAE-rank=2.000 coppie=45
+PA 2026-12-10      PESO_SOLO                 a=  1.0 pair=0.533 MAE-rank=1.400 coppie=45
+PA 2026-12-10      PESO_SOLO                 a= 10.0 pair=0.533 MAE-rank=1.400 coppie=45
+PA 2026-12-10      PESO_SOLO                 a=100.0 pair=0.533 MAE-rank=1.400 coppie=45
+PA 2026-12-10      TRIADE_TEMPO_SPAZIO       a=  1.0 pair=0.732 MAE-rank=2.300 coppie=41
+PA 2026-12-10      TRIADE_TEMPO_SPAZIO       a= 10.0 pair=0.634 MAE-rank=1.100 coppie=41
+PA 2026-12-10      TRIADE_TEMPO_SPAZIO       a=100.0 pair=0.561 MAE-rank=2.500 coppie=41
+PA 2026-12-10      SEI_FEATURE               a=  1.0 pair=0.711 MAE-rank=2.000 coppie=45
+PA 2026-12-10      SEI_FEATURE               a= 10.0 pair=0.667 MAE-rank=2.200 coppie=45
+PA 2026-12-10      SEI_FEATURE               a=100.0 pair=0.622 MAE-rank=3.200 coppie=45
+PA 2026-12-10      SEI_SENZA_PESO_RUOTA      a=  1.0 pair=0.689 MAE-rank=1.800 coppie=45
+PA 2026-12-10      SEI_SENZA_PESO_RUOTA      a= 10.0 pair=0.711 MAE-rank=1.800 coppie=45
+PA 2026-12-10      SEI_SENZA_PESO_RUOTA      a=100.0 pair=0.644 MAE-rank=2.800 coppie=45
+PA 2026-12-10      SEI_SENZA_T_base_6        a=  1.0 pair=0.711 MAE-rank=2.000 coppie=45
+PA 2026-12-10      SEI_SENZA_T_base_6        a= 10.0 pair=0.689 MAE-rank=2.000 coppie=45
+PA 2026-12-10      SEI_SENZA_T_base_6        a=100.0 pair=0.622 MAE-rank=3.200 coppie=45
+PA 2026-12-10      SEI_SENZA_T_blocchi7_2    a=  1.0 pair=0.689 MAE-rank=2.000 coppie=45
+PA 2026-12-10      SEI_SENZA_T_blocchi7_2    a= 10.0 pair=0.711 MAE-rank=2.000 coppie=45
+PA 2026-12-10      SEI_SENZA_T_blocchi7_2    a=100.0 pair=0.622 MAE-rank=3.200 coppie=45
+PA 2026-12-10      SEI_SENZA_S_base_6        a=  1.0 pair=0.689 MAE-rank=2.000 coppie=45
+PA 2026-12-10      SEI_SENZA_S_base_6        a= 10.0 pair=0.667 MAE-rank=2.200 coppie=45
+PA 2026-12-10      SEI_SENZA_S_base_6        a=100.0 pair=0.622 MAE-rank=3.200 coppie=45
+PA 2026-12-10      SEI_SENZA_T_blocchi7_3    a=  1.0 pair=0.667 MAE-rank=1.600 coppie=45
+PA 2026-12-10      SEI_SENZA_T_blocchi7_3    a= 10.0 pair=0.667 MAE-rank=2.200 coppie=45
+PA 2026-12-10      SEI_SENZA_T_blocchi7_3    a=100.0 pair=0.622 MAE-rank=3.200 coppie=45
+PA 2026-12-10      SEI_SENZA_E18_SELF_2      a=  1.0 pair=0.489 MAE-rank=1.400 coppie=45
+PA 2026-12-10      SEI_SENZA_E18_SELF_2      a= 10.0 pair=0.489 MAE-rank=3.000 coppie=45
+PA 2026-12-10      SEI_SENZA_E18_SELF_2      a=100.0 pair=0.533 MAE-rank=1.400 coppie=45
+PA 2026-12-17      PESO_SOLO                 a=  1.0 pair=0.727 MAE-rank=2.300 coppie=44
+PA 2026-12-17      PESO_SOLO                 a= 10.0 pair=0.727 MAE-rank=2.300 coppie=44
+PA 2026-12-17      PESO_SOLO                 a=100.0 pair=0.727 MAE-rank=2.300 coppie=44
+PA 2026-12-17      TRIADE_TEMPO_SPAZIO       a=  1.0 pair=0.600 MAE-rank=2.200 coppie=45
+PA 2026-12-17      TRIADE_TEMPO_SPAZIO       a= 10.0 pair=0.711 MAE-rank=2.200 coppie=45
+PA 2026-12-17      TRIADE_TEMPO_SPAZIO       a=100.0 pair=0.711 MAE-rank=2.600 coppie=45
+PA 2026-12-17      SEI_FEATURE               a=  1.0 pair=0.711 MAE-rank=1.800 coppie=45
+PA 2026-12-17      SEI_FEATURE               a= 10.0 pair=0.667 MAE-rank=2.400 coppie=45
+PA 2026-12-17      SEI_FEATURE               a=100.0 pair=0.689 MAE-rank=2.600 coppie=45
+PA 2026-12-17      SEI_SENZA_PESO_RUOTA      a=  1.0 pair=0.644 MAE-rank=2.200 coppie=45
+PA 2026-12-17      SEI_SENZA_PESO_RUOTA      a= 10.0 pair=0.622 MAE-rank=2.400 coppie=45
+PA 2026-12-17      SEI_SENZA_PESO_RUOTA      a=100.0 pair=0.644 MAE-rank=2.400 coppie=45
+PA 2026-12-17      SEI_SENZA_T_base_6        a=  1.0 pair=0.711 MAE-rank=1.800 coppie=45
+PA 2026-12-17      SEI_SENZA_T_base_6        a= 10.0 pair=0.689 MAE-rank=3.000 coppie=45
+PA 2026-12-17      SEI_SENZA_T_base_6        a=100.0 pair=0.711 MAE-rank=2.000 coppie=45
+PA 2026-12-17      SEI_SENZA_T_blocchi7_2    a=  1.0 pair=0.711 MAE-rank=2.800 coppie=45
+PA 2026-12-17      SEI_SENZA_T_blocchi7_2    a= 10.0 pair=0.711 MAE-rank=3.200 coppie=45
+PA 2026-12-17      SEI_SENZA_T_blocchi7_2    a=100.0 pair=0.689 MAE-rank=2.600 coppie=45
+PA 2026-12-17      SEI_SENZA_S_base_6        a=  1.0 pair=0.689 MAE-rank=2.800 coppie=45
+PA 2026-12-17      SEI_SENZA_S_base_6        a= 10.0 pair=0.667 MAE-rank=2.400 coppie=45
+PA 2026-12-17      SEI_SENZA_S_base_6        a=100.0 pair=0.711 MAE-rank=2.000 coppie=45
+PA 2026-12-17      SEI_SENZA_T_blocchi7_3    a=  1.0 pair=0.711 MAE-rank=1.400 coppie=45
+PA 2026-12-17      SEI_SENZA_T_blocchi7_3    a= 10.0 pair=0.711 MAE-rank=2.400 coppie=45
+PA 2026-12-17      SEI_SENZA_T_blocchi7_3    a=100.0 pair=0.689 MAE-rank=2.400 coppie=45
+PA 2026-12-17      SEI_SENZA_E18_SELF_2      a=  1.0 pair=0.733 MAE-rank=1.800 coppie=45
+PA 2026-12-17      SEI_SENZA_E18_SELF_2      a= 10.0 pair=0.733 MAE-rank=2.000 coppie=45
+PA 2026-12-17      SEI_SENZA_E18_SELF_2      a=100.0 pair=0.756 MAE-rank=2.400 coppie=45
+
+============================================================================
+FASE 3/4 - ROBUSTEZZA E CONFRONTO DEI CANDIDATI
+============================================================================
+
+>>> C:\Users\PRODESC\AppData\Local\Programs\Python\Python312\python.exe "C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_17_ROBUSTEZZA_MATTIA.py" "C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_16_ABLATION_STABILITY.csv" --output "C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_17_ROBUSTEZZA_MATTIA.csv"
+{
+  "motore": "R409_17_ROBUSTEZZA_MATTIA",
+  "righe_dettaglio": 108,
+  "configurazioni": 27,
+  "gruppi": [
+    "BA 2026-12-22",
+    "NA 2026-12-19",
+    "PA 2026-12-10",
+    "PA 2026-12-17"
+  ],
+  "baseline_delta": "SEI_FEATURE alpha=1",
+  "output": "C:\\Users\\PRODESC\\Desktop\\PACCHETTO TIMELINE  SENZA VS\\TIMELINE_R408_COMPLETA\\R409_17_ROBUSTEZZA_MATTIA.csv",
+  "nota": "Statistiche descrittive su quattro gruppi; non prova generalizzazione né formula V.S."
+}
+
+CLASSIFICA ROBUSTEZZA (media macro, peggior gruppo, variabilita')
+SEI_SENZA_S_base_6        a=  1.0 media=0.667 min=0.556 max=0.733 sd=0.067 delta_vs_full_a1=0.0111111111111111
+SEI_SENZA_T_blocchi7_2    a= 10.0 media=0.667 min=0.511 max=0.733 sd=0.090 delta_vs_full_a1=0.0111111111111111
+SEI_SENZA_T_base_6        a= 10.0 media=0.661 min=0.533 max=0.733 sd=0.076 delta_vs_full_a1=0.005555555555555536
+SEI_FEATURE               a=  1.0 media=0.656 min=0.578 max=0.711 sd=0.058 delta_vs_full_a1=n/a
+SEI_SENZA_PESO_RUOTA      a= 10.0 media=0.656 min=0.533 max=0.756 sd=0.085 delta_vs_full_a1=0.0
+SEI_SENZA_T_blocchi7_2    a=  1.0 media=0.650 min=0.556 max=0.711 sd=0.060 delta_vs_full_a1=-0.005555555555555536
+SEI_SENZA_T_base_6        a=  1.0 media=0.650 min=0.556 max=0.711 sd=0.065 delta_vs_full_a1=-0.005555555555555536
+SEI_SENZA_S_base_6        a= 10.0 media=0.650 min=0.533 max=0.733 sd=0.073 delta_vs_full_a1=-0.005555555555555591
+SEI_SENZA_T_blocchi7_3    a= 10.0 media=0.644 min=0.489 max=0.711 sd=0.092 delta_vs_full_a1=-0.011111111111111113
+SEI_FEATURE               a= 10.0 media=0.644 min=0.533 max=0.711 sd=0.067 delta_vs_full_a1=-0.011111111111111127
+SEI_SENZA_T_blocchi7_3    a=  1.0 media=0.633 min=0.556 max=0.711 sd=0.060 delta_vs_full_a1=-0.022222222222222227
+SEI_SENZA_T_blocchi7_2    a=100.0 media=0.628 min=0.511 max=0.689 sd=0.073 delta_vs_full_a1=-0.02777777777777779
+SEI_SENZA_T_base_6        a=100.0 media=0.628 min=0.511 max=0.711 sd=0.074 delta_vs_full_a1=-0.02777777777777779
+SEI_FEATURE               a=100.0 media=0.622 min=0.511 max=0.689 sd=0.068 delta_vs_full_a1=-0.033333333333333354
+SEI_SENZA_S_base_6        a=100.0 media=0.622 min=0.489 max=0.711 sd=0.083 delta_vs_full_a1=-0.03333333333333334
+SEI_SENZA_PESO_RUOTA      a=  1.0 media=0.617 min=0.556 max=0.689 sd=0.053 delta_vs_full_a1=-0.03888888888888889
+SEI_SENZA_PESO_RUOTA      a=100.0 media=0.617 min=0.467 max=0.711 sd=0.091 delta_vs_full_a1=-0.03888888888888886
+TRIADE_TEMPO_SPAZIO       a=100.0 media=0.606 min=0.500 max=0.711 sd=0.081 delta_vs_full_a1=-0.04974317766433475
+PESO_SOLO                 a=  1.0 media=0.604 min=0.489 max=0.727 sd=0.097 delta_vs_full_a1=-0.05151515151515153
+PESO_SOLO                 a= 10.0 media=0.604 min=0.489 max=0.727 sd=0.097 delta_vs_full_a1=-0.05151515151515153
+PESO_SOLO                 a=100.0 media=0.604 min=0.489 max=0.727 sd=0.097 delta_vs_full_a1=-0.05151515151515153
+TRIADE_TEMPO_SPAZIO       a= 10.0 media=0.601 min=0.500 max=0.711 sd=0.079 delta_vs_full_a1=-0.05470630869099388
+SEI_SENZA_E18_SELF_2      a=100.0 media=0.600 min=0.511 max=0.756 sd=0.096 delta_vs_full_a1=-0.05555555555555558
+SEI_SENZA_T_blocchi7_3    a=100.0 media=0.600 min=0.444 max=0.689 sd=0.093 delta_vs_full_a1=-0.05555555555555555
+SEI_SENZA_E18_SELF_2      a= 10.0 media=0.578 min=0.489 max=0.733 sd=0.101 delta_vs_full_a1=-0.0777777777777778
+TRIADE_TEMPO_SPAZIO       a=  1.0 media=0.574 min=0.419 max=0.732 sd=0.112 delta_vs_full_a1=-0.08161392713292885
+SEI_SENZA_E18_SELF_2      a=  1.0 media=0.572 min=0.467 max=0.733 sd=0.106 delta_vs_full_a1=-0.08333333333333336
+
+============================================================================
+FASE 4/4 - RAPPORTO FINALE E CONTROLLI
+============================================================================
+{
+  "motore": "R409.18_TUTTO_IN_UNO",
+  "esecuzione": "2027-01-02T07:51:19",
+  "archivio": "C:\\Users\\PRODESC\\Desktop\\PACCHETTO TIMELINE  SENZA VS\\TIMELINE_R408_COMPLETA\\Estrazionales lotto.txt",
+  "benchmark": "C:\\Users\\PRODESC\\Desktop\\PACCHETTO TIMELINE  SENZA VS\\TIMELINE_R408_COMPLETA\\benchmark_mattia_40.csv",
+  "casi_master": 40,
+  "gruppi_ruota_data": {
+    "BA 2026-12-22": 10,
+    "PA 2026-12-10": 10,
+    "PA 2026-12-17": 10,
+    "NA 2026-12-19": 10
+  },
+  "gruppi_validati_transfer": [
+    "BA 2026-12-22",
+    "NA 2026-12-19",
+    "PA 2026-12-10",
+    "PA 2026-12-17"
+  ],
+  "configurazioni_robustezza": 27,
+  "baseline_SEI_FEATURE_alpha1": {
+    "modello": "SEI_FEATURE",
+    "alpha": "1.0",
+    "n_gruppi": "4",
+    "media_macro": "0.6555555555555556",
+    "peggior_gruppo": "0.5777777777777777",
+    "miglior_gruppo": "0.7111111111111111",
+    "dev_std_gruppi": "0.05773502691896261",
+    "range_gruppi": "0.13333333333333341",
+    "delta_medio_vs_SEI_FEATURE_a1": "",
+    "gruppi_migliorati_vs_baseline": "0",
+    "gruppi_peggiorati_vs_baseline": "0",
+    "gruppi_pari_vs_baseline": "0",
+    "accuratezze_per_gruppo": "{\"BA 2026-12-22\": 0.5777777777777777, \"NA 2026-12-19\": 0.6222222222222222, \"PA 2026-12-10\": 0.7111111111111111, \"PA 2026-12-17\": 0.7111111111111111}"
+  },
+  "top10_robustezza": [
+    {
+      "modello": "SEI_SENZA_S_base_6",
+      "alpha": "1.0",
+      "n_gruppi": "4",
+      "media_macro": "0.6666666666666666",
+      "peggior_gruppo": "0.5555555555555556",
+      "miglior_gruppo": "0.7333333333333333",
+      "dev_std_gruppi": "0.06666666666666664",
+      "range_gruppi": "0.1777777777777777",
+      "delta_medio_vs_SEI_FEATURE_a1": "0.0111111111111111",
+      "gruppi_migliorati_vs_baseline": "1",
+      "gruppi_peggiorati_vs_baseline": "3",
+      "gruppi_pari_vs_baseline": "0",
+      "accuratezze_per_gruppo": "{\"BA 2026-12-22\": 0.5555555555555556, \"NA 2026-12-19\": 0.7333333333333333, \"PA 2026-12-10\": 0.6888888888888889, \"PA 2026-12-17\": 0.6888888888888889}"
+    },
+    {
+      "modello": "SEI_SENZA_T_blocchi7_2",
+      "alpha": "10.0",
+      "n_gruppi": "4",
+      "media_macro": "0.6666666666666666",
+      "peggior_gruppo": "0.5111111111111111",
+      "miglior_gruppo": "0.7333333333333333",
+      "dev_std_gruppi": "0.09026709338484402",
+      "range_gruppi": "0.2222222222222222",
+      "delta_medio_vs_SEI_FEATURE_a1": "0.0111111111111111",
+      "gruppi_migliorati_vs_baseline": "1",
+      "gruppi_peggiorati_vs_baseline": "1",
+      "gruppi_pari_vs_baseline": "2",
+      "accuratezze_per_gruppo": "{\"BA 2026-12-22\": 0.5111111111111111, \"NA 2026-12-19\": 0.7333333333333333, \"PA 2026-12-10\": 0.7111111111111111, \"PA 2026-12-17\": 0.7111111111111111}"
+    },
+    {
+      "modello": "SEI_SENZA_T_base_6",
+      "alpha": "10.0",
+      "n_gruppi": "4",
+      "media_macro": "0.6611111111111111",
+      "peggior_gruppo": "0.5333333333333333",
+      "miglior_gruppo": "0.7333333333333333",
+      "dev_std_gruppi": "0.0759710796176519",
+      "range_gruppi": "0.19999999999999996",
+      "delta_medio_vs_SEI_FEATURE_a1": "0.005555555555555536",
+      "gruppi_migliorati_vs_baseline": "1",
+      "gruppi_peggiorati_vs_baseline": "3",
+      "gruppi_pari_vs_baseline": "0",
+      "accuratezze_per_gruppo": "{\"BA 2026-12-22\": 0.5333333333333333, \"NA 2026-12-19\": 0.7333333333333333, \"PA 2026-12-10\": 0.6888888888888889, \"PA 2026-12-17\": 0.6888888888888889}"
+    },
+    {
+      "modello": "SEI_FEATURE",
+      "alpha": "1.0",
+      "n_gruppi": "4",
+      "media_macro": "0.6555555555555556",
+      "peggior_gruppo": "0.5777777777777777",
+      "miglior_gruppo": "0.7111111111111111",
+      "dev_std_gruppi": "0.05773502691896261",
+      "range_gruppi": "0.13333333333333341",
+      "delta_medio_vs_SEI_FEATURE_a1": "",
+      "gruppi_migliorati_vs_baseline": "0",
+      "gruppi_peggiorati_vs_baseline": "0",
+      "gruppi_pari_vs_baseline": "0",
+      "accuratezze_per_gruppo": "{\"BA 2026-12-22\": 0.5777777777777777, \"NA 2026-12-19\": 0.6222222222222222, \"PA 2026-12-10\": 0.7111111111111111, \"PA 2026-12-17\": 0.7111111111111111}"
+    },
+    {
+      "modello": "SEI_SENZA_PESO_RUOTA",
+      "alpha": "10.0",
+      "n_gruppi": "4",
+      "media_macro": "0.6555555555555556",
+      "peggior_gruppo": "0.5333333333333333",
+      "miglior_gruppo": "0.7555555555555555",
+      "dev_std_gruppi": "0.08534606386520675",
+      "range_gruppi": "0.2222222222222222",
+      "delta_medio_vs_SEI_FEATURE_a1": "0.0",
+      "gruppi_migliorati_vs_baseline": "1",
+      "gruppi_peggiorati_vs_baseline": "2",
+      "gruppi_pari_vs_baseline": "1",
+      "accuratezze_per_gruppo": "{\"BA 2026-12-22\": 0.5333333333333333, \"NA 2026-12-19\": 0.7555555555555555, \"PA 2026-12-10\": 0.7111111111111111, \"PA 2026-12-17\": 0.6222222222222222}"
+    },
+    {
+      "modello": "SEI_SENZA_T_blocchi7_2",
+      "alpha": "1.0",
+      "n_gruppi": "4",
+      "media_macro": "0.65",
+      "peggior_gruppo": "0.5555555555555556",
+      "miglior_gruppo": "0.7111111111111111",
+      "dev_std_gruppi": "0.05957669608202004",
+      "range_gruppi": "0.15555555555555556",
+      "delta_medio_vs_SEI_FEATURE_a1": "-0.005555555555555536",
+      "gruppi_migliorati_vs_baseline": "1",
+      "gruppi_peggiorati_vs_baseline": "2",
+      "gruppi_pari_vs_baseline": "1",
+      "accuratezze_per_gruppo": "{\"BA 2026-12-22\": 0.5555555555555556, \"NA 2026-12-19\": 0.6444444444444445, \"PA 2026-12-10\": 0.6888888888888889, \"PA 2026-12-17\": 0.7111111111111111}"
+    },
+    {
+      "modello": "SEI_SENZA_T_base_6",
+      "alpha": "1.0",
+      "n_gruppi": "4",
+      "media_macro": "0.65",
+      "peggior_gruppo": "0.5555555555555556",
+      "miglior_gruppo": "0.7111111111111111",
+      "dev_std_gruppi": "0.06549903401417553",
+      "range_gruppi": "0.15555555555555556",
+      "delta_medio_vs_SEI_FEATURE_a1": "-0.005555555555555536",
+      "gruppi_migliorati_vs_baseline": "0",
+      "gruppi_peggiorati_vs_baseline": "1",
+      "gruppi_pari_vs_baseline": "3",
+      "accuratezze_per_gruppo": "{\"BA 2026-12-22\": 0.5555555555555556, \"NA 2026-12-19\": 0.6222222222222222, \"PA 2026-12-10\": 0.7111111111111111, \"PA 2026-12-17\": 0.7111111111111111}"
+    },
+    {
+      "modello": "SEI_SENZA_S_base_6",
+      "alpha": "10.0",
+      "n_gruppi": "4",
+      "media_macro": "0.6499999999999999",
+      "peggior_gruppo": "0.5333333333333333",
+      "miglior_gruppo": "0.7333333333333333",
+      "dev_std_gruppi": "0.07264831572567787",
+      "range_gruppi": "0.19999999999999996",
+      "delta_medio_vs_SEI_FEATURE_a1": "-0.005555555555555591",
+      "gruppi_migliorati_vs_baseline": "1",
+      "gruppi_peggiorati_vs_baseline": "3",
+      "gruppi_pari_vs_baseline": "0",
+      "accuratezze_per_gruppo": "{\"BA 2026-12-22\": 0.5333333333333333, \"NA 2026-12-19\": 0.7333333333333333, \"PA 2026-12-10\": 0.6666666666666666, \"PA 2026-12-17\": 0.6666666666666666}"
+    },
+    {
+      "modello": "SEI_SENZA_T_blocchi7_3",
+      "alpha": "10.0",
+      "n_gruppi": "4",
+      "media_macro": "0.6444444444444445",
+      "peggior_gruppo": "0.4888888888888889",
+      "miglior_gruppo": "0.7111111111111111",
+      "dev_std_gruppi": "0.09162456945817025",
+      "range_gruppi": "0.22222222222222227",
+      "delta_medio_vs_SEI_FEATURE_a1": "-0.011111111111111113",
+      "gruppi_migliorati_vs_baseline": "1",
+      "gruppi_peggiorati_vs_baseline": "2",
+      "gruppi_pari_vs_baseline": "1",
+      "accuratezze_per_gruppo": "{\"BA 2026-12-22\": 0.4888888888888889, \"NA 2026-12-19\": 0.7111111111111111, \"PA 2026-12-10\": 0.6666666666666666, \"PA 2026-12-17\": 0.7111111111111111}"
+    },
+    {
+      "modello": "SEI_FEATURE",
+      "alpha": "10.0",
+      "n_gruppi": "4",
+      "media_macro": "0.6444444444444444",
+      "peggior_gruppo": "0.5333333333333333",
+      "miglior_gruppo": "0.7111111111111111",
+      "dev_std_gruppi": "0.06666666666666667",
+      "range_gruppi": "0.1777777777777778",
+      "delta_medio_vs_SEI_FEATURE_a1": "-0.011111111111111127",
+      "gruppi_migliorati_vs_baseline": "1",
+      "gruppi_peggiorati_vs_baseline": "3",
+      "gruppi_pari_vs_baseline": "0",
+      "accuratezze_per_gruppo": "{\"BA 2026-12-22\": 0.5333333333333333, \"NA 2026-12-19\": 0.7111111111111111, \"PA 2026-12-10\": 0.6666666666666666, \"PA 2026-12-17\": 0.6666666666666666}"
+    }
+  ],
+  "righe_con_feature_o_VS_mancanti": 80,
+  "prime_anomalie": [
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "21-44-61",
+      "campo": "ruota",
+      "valore": "BA"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "21-44-61",
+      "campo": "data",
+      "valore": "2026-12-22"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "05-21-61",
+      "campo": "ruota",
+      "valore": "BA"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "05-21-61",
+      "campo": "data",
+      "valore": "2026-12-22"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "21-28-61",
+      "campo": "ruota",
+      "valore": "BA"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "21-28-61",
+      "campo": "data",
+      "valore": "2026-12-22"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "21-61-80",
+      "campo": "ruota",
+      "valore": "BA"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "21-61-80",
+      "campo": "data",
+      "valore": "2026-12-22"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "04-21-61",
+      "campo": "ruota",
+      "valore": "BA"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "04-21-61",
+      "campo": "data",
+      "valore": "2026-12-22"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "21-61-82",
+      "campo": "ruota",
+      "valore": "BA"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "21-61-82",
+      "campo": "data",
+      "valore": "2026-12-22"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "21-23-61",
+      "campo": "ruota",
+      "valore": "BA"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "21-23-61",
+      "campo": "data",
+      "valore": "2026-12-22"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "21-45-61",
+      "campo": "ruota",
+      "valore": "BA"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "21-45-61",
+      "campo": "data",
+      "valore": "2026-12-22"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "21-32-61",
+      "campo": "ruota",
+      "valore": "BA"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "21-32-61",
+      "campo": "data",
+      "valore": "2026-12-22"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "17-21-61",
+      "campo": "ruota",
+      "valore": "BA"
+    },
+    {
+      "gruppo": "BA 2026-12-22",
+      "terna": "17-21-61",
+      "campo": "data",
+      "valore": "2026-12-22"
+    },
+    {
+      "gruppo": "PA 2026-12-10",
+      "terna": "01-16-35",
+      "campo": "ruota",
+      "valore": "PA"
+    },
+    {
+      "gruppo": "PA 2026-12-10",
+      "terna": "01-16-35",
+      "campo": "data",
+      "valore": "2026-12-10"
+    },
+    {
+      "gruppo": "PA 2026-12-10",
+      "terna": "01-16-52",
+      "campo": "ruota",
+      "valore": "PA"
+    },
+    {
+      "gruppo": "PA 2026-12-10",
+      "terna": "01-16-52",
+      "campo": "data",
+      "valore": "2026-12-10"
+    },
+    {
+      "gruppo": "PA 2026-12-10",
+      "terna": "01-16-77",
+      "campo": "ruota",
+      "valore": "PA"
+    }
+  ],
+  "file_prodotti": [
+    "R409_MASTER_STUDIO.csv",
+    "R409_16_ABLATION_STABILITY.csv",
+    "R409_17_ROBUSTEZZA_MATTIA.csv",
+    "R409_18_RAPPORTO_FINALE.json"
+  ],
+  "R408_modificato": false,
+  "interpretazione": "Le accuratezze sono confronti pairwise di ordinamento su riferimenti VS disponibili. Non sono percentuali di ricostruzione della formula originale. I gruppi e le coppie non equivalgono a osservazioni indipendenti; la validazione resta limitata al benchmark presente."
+}
+
+============================================================================
+PIPELINE COMPLETATA
+============================================================================
+Rapporto: C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_18_RAPPORTO_FINALE.json
+CSV master: C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_MASTER_STUDIO.csv
+CSV ablation: C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_16_ABLATION_STABILITY.csv
+CSV robustezza: C:\Users\PRODESC\Desktop\PACCHETTO TIMELINE  SENZA VS\TIMELINE_R408_COMPLETA\R409_17_ROBUSTEZZA_MATTIA.csv
+
+R408 NON e' stato modificato.
+Nota: per una verifica realmente indipendente servono nuovi riferimenti VS pubblicati;
+questo script automatizza tutte le analisi sui dati disponibili, non inventa nuovi dati.
+
+========================================================================
+R411 COMPLETATO
+{
+  "motore": "R411_TUTTO_IN_UNO",
+  "esecuzione": "2027-01-02T07:52:00",
+  "fonte": {
+    "forum": "https://forum.lottoced.com/threads/timeline-sequenza-temporale.2194107/page-156",
+    "post": "#3.110",
+    "autore": "As-universo",
+    "data": "22/12/2026",
+    "ruota": "BA",
+    "ambito": "lista progressiva per ruota, 20 righe; scala 860 da considerare coerente ma non esplicitata nel post #3.110"
+  },
+  "archivio_sha256": "d28c0e325fbeaa8bdecdb6d02562579cb6329cc85901b6994625daf415072898",
+  "casi_ASU": 20,
+  "casi_nuovi_rispetto_benchmark_Mattia": 10,
+  "cautela_fonte": "Il post #3.110 pubblica 20 righe in ordine progressivo ma non nomina esplicitamente la scala 860; la successiva spiegazione #3.142 distingue la scansione 8600 e quella 860 per singola ruota. Interpretare quindi il test come condizionato alla corretta attribuzione della lista alla scala 860.",
+  "casi_sovrapposti_con_benchmark_Mattia": 10,
+  "training_casi": 30,
+  "training_gruppi": [
+    "NA 2026-12-19",
+    "PA 2026-12-10",
+    "PA 2026-12-17"
+  ],
+  "gruppo_test_escluso_integralmente_dal_training": "BA 22/12/2026",
+  "modelli_congelati": [
+    {
+      "modello": "SEI_FEATURE_alpha1",
+      "feature": [
+        "PESO_RUOTA",
+        "T_base_6",
+        "T_blocchi7_2",
+        "S_base_6",
+        "T_blocchi7_3",
+        "E18_SELF_2"
+      ],
+      "alpha": 1.0,
+      "metriche_20_terne_ASU": {
+        "coppie_corrette": 107,
+        "coppie_decise": 190,
+        "coppie_tie": 0,
+        "accuratezza_pairwise": 0.5631578947368421,
+        "spearman_rho": 0.15789473684210525,
+        "mae_rank": 5.3
+      },
+      "metriche_10_terne_nuove": {
+        "coppie_corrette": 27,
+        "coppie_decise": 45,
+        "coppie_tie": 0,
+        "accuratezza_pairwise": 0.6,
+        "spearman_rho": 0.22424242424242424,
+        "mae_rank": 2.4
+      }
+    },
+    {
+      "modello": "SEI_SENZA_S_base_6_alpha1",
+      "feature": [
+        "PESO_RUOTA",
+        "T_base_6",
+        "T_blocchi7_2",
+        "T_blocchi7_3",
+        "E18_SELF_2"
+      ],
+      "alpha": 1.0,
+      "metriche_20_terne_ASU": {
+        "coppie_corrette": 106,
+        "coppie_decise": 190,
+        "coppie_tie": 0,
+        "accuratezza_pairwise": 0.5578947368421052,
+        "spearman_rho": 0.14887218045112782,
+        "mae_rank": 5.4
+      },
+      "metriche_10_terne_nuove": {
+        "coppie_corrette": 27,
+        "coppie_decise": 45,
+        "coppie_tie": 0,
+        "accuratezza_pairwise": 0.6,
+        "spearman_rho": 0.22424242424242424,
+        "mae_rank": 2.4
+      }
+    },
+    {
+      "modello": "SEI_SENZA_T_blocchi7_2_alpha10",
+      "feature": [
+        "PESO_RUOTA",
+        "T_base_6",
+        "S_base_6",
+        "T_blocchi7_3",
+        "E18_SELF_2"
+      ],
+      "alpha": 10.0,
+      "metriche_20_terne_ASU": {
+        "coppie_corrette": 107,
+        "coppie_decise": 190,
+        "coppie_tie": 0,
+        "accuratezza_pairwise": 0.5631578947368421,
+        "spearman_rho": 0.15037593984962405,
+        "mae_rank": 5.5
+      },
+      "metriche_10_terne_nuove": {
+        "coppie_corrette": 28,
+        "coppie_decise": 45,
+        "coppie_tie": 0,
+        "accuratezza_pairwise": 0.6222222222222222,
+        "spearman_rho": 0.23636363636363636,
+        "mae_rank": 2.2
+      }
+    }
+  ],
+  "interpretazione": "Validazione esterna su 20 valori V.S. ASU pubblicati per Bari 22/12/2026. Il training usa solo 30 casi Mattia degli altri tre gruppi. Le prime 10 combinazioni si sovrappongono al benchmark Mattia ma i target sono i valori ASU; le ultime 10 sono combinazioni nuove rispetto al benchmark. La metrica sulle 10 nuove è la verifica più indipendente. Le coppie non sono osservazioni statisticamente indipendenti e un solo gruppo non dimostra la formula originale.",
+  "R408_modificato": false,
+  "file_prodotti": [
+    "C:\\Users\\PRODESC\\Desktop\\PACCHETTO TIMELINE  SENZA VS\\TIMELINE_R408_COMPLETA\\R411_VALIDAZIONE_ASU_DETTAGLIO.csv",
+    "R411_RAPPORTO_FINALE.json"
+  ]
+}
+R408 NON MODIFICATO
+========================================================================
